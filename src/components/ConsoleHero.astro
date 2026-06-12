@@ -1,0 +1,154 @@
+---
+// Signature element: a live-feeling operations console. Pure HTML/CSS plus ~1KB
+// of JS for the ticking log. Fully readable with JS disabled; animation is
+// suppressed under prefers-reduced-motion.
+---
+
+<div class="console panel" role="img" aria-label="Monitoring console showing a healthy PostgreSQL cluster, 99.99% uptime, and a stream of routine operations log entries">
+  <div class="console-bar console-text">
+    <span class="console-title"><span aria-hidden="true">▍</span>NETFX OPERATIONS CONSOLE</span>
+    <span class="console-stats">
+      <span><span class="dot dot-live"></span> pg-cluster-01 PRIMARY</span>
+      <span class="t">uptime 99.99%</span>
+      <span class="t">p95 184ms</span>
+    </span>
+  </div>
+
+  <svg class="console-spark" viewBox="0 0 720 64" preserveAspectRatio="none" aria-hidden="true">
+    <polyline
+      points="0,40 40,38 80,41 120,36 160,39 200,30 240,34 280,37 320,22 340,46 360,28 400,33 440,31 480,36 520,26 560,34 600,30 640,35 680,29 720,32"
+      fill="none"
+      stroke="#f2b04a"
+      stroke-width="1.5"
+    ></polyline>
+    <line x1="0" y1="52" x2="720" y2="52" stroke="#34534d" stroke-width="1"></line>
+  </svg>
+
+  <div class="console-log console-text" aria-hidden="true" data-console-log>
+    <p><span class="t" data-ts>06:12:04</span> <span class="svc">patroni</span> pg-cluster-01: leader health check ok, replication lag 0 MB <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:12:09</span> <span class="svc">certbot</span> renewed erp.client-prod.com — 89 days remaining <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:12:17</span> <span class="svc">n8n</span> wf-042 "AP invoice intake": 14 documents parsed, 0 errors <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:12:31</span> <span class="svc">odoo</span> cron scheduler: 6 jobs completed in 1.8s <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:12:44</span> <span class="svc">haproxy</span> backend odoo-prod: 2/2 servers up <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:12:58</span> <span class="svc">borg</span> nightly backup verified — restore test passed <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:13:06</span> <span class="svc">tailscale</span> mesh check: all client subnets reachable <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:13:19</span> <span class="svc">elastic</span> alerting: 0 open alerts across 31 monitored hosts <span class="ok">[ok]</span></p>
+  </div>
+</div>
+
+<style>
+  .console {
+    background: var(--pine-deep);
+    border-color: #34534d;
+    color: var(--paper-on-dark);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .console::before,
+  .console::after {
+    border-color: var(--signal-hi);
+  }
+
+  .console-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    flex-wrap: wrap;
+    padding: var(--s-3) var(--s-5);
+    border-bottom: 1px solid #34534d;
+    background: var(--pine);
+  }
+
+  .console-title {
+    letter-spacing: 0.14em;
+    color: var(--signal-hi);
+  }
+
+  .console-stats {
+    display: flex;
+    gap: var(--s-5);
+    flex-wrap: wrap;
+  }
+
+  .console-stats > span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .console-spark {
+    width: 100%;
+    height: 64px;
+    border-bottom: 1px solid #34534d;
+  }
+
+  .console-log {
+    padding: var(--s-4) var(--s-5) var(--s-5);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .console-log p {
+    max-width: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .console-log p {
+      animation: log-in 360ms ease both;
+    }
+
+    @keyframes log-in {
+      from {
+        opacity: 0;
+        translate: 0 4px;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    .console-log p:nth-child(n + 6) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Stagger the initial reveal, stamp real times, then tick a new line in
+  // every few seconds so the console feels attended.
+  const motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const log = document.querySelector<HTMLElement>('[data-console-log]');
+
+  if (log && motionOk) {
+    const lines = [...log.querySelectorAll('p')];
+    const fmt = (d: Date) => d.toTimeString().slice(0, 8);
+    const now = new Date();
+    lines.forEach((line, i) => {
+      line.style.animationDelay = `${i * 140}ms`;
+      const ts = line.querySelector('[data-ts]');
+      if (ts) ts.textContent = fmt(new Date(now.getTime() - (lines.length - i) * 9000));
+    });
+
+    setInterval(() => {
+      const recycled = log.firstElementChild as HTMLElement;
+      const ts = recycled.querySelector('[data-ts]');
+      if (ts) ts.textContent = fmt(new Date());
+      recycled.style.animation = 'none';
+      // Force a reflow so the entry animation replays on the recycled node.
+      void recycled.offsetHeight;
+      recycled.style.animation = '';
+      recycled.style.animationDelay = '0ms';
+      log.append(recycled);
+    }, 4200);
+  }
+</script>

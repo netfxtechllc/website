@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const controls = [
+  {
+    area: 'pipeline',
+    items: [
+      'Every code change passes automated security scanning in GitLab CI/CD before it can deploy',
+      'Dependency and container-image scanning with scheduled rebuilds of base images',
+      'No manual hotfixes on production servers — changes go through the pipeline or they do not go',
+    ],
+  },
+  {
+    area: 'patching',
+    items: [
+      'OS and application patches applied on a published monthly schedule; critical CVEs out-of-cycle',
+      'Every patch window announced in advance, with change notes after',
+      'Reboot-requiring updates scheduled around your operating hours, verified by monitoring',
+    ],
+  },
+  {
+    area: 'access',
+    items: [
+      'SSH key-based access only; passwords and shared logins are removed during onboarding',
+      'MFA on every administrative surface; admin actions logged centrally in Elastic',
+      'Least-privilege reviews quarterly: who has access to what, and does the why still hold',
+    ],
+  },
+  {
+    area: 'perimeter',
+    items: [
+      'Administrative interfaces reachable only over the Tailscale private network — zero open admin ports',
+      'Hardening baseline applied to every server we deploy: minimal services, firewall default-deny',
+      'TLS everywhere, renewed automatically; certificate expiry is monitored, not remembered',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Security & compliance — CI/CD scanning, patching, hardening, access control | NetFX Tech"
+  description="Security as a discipline, not a product: automated scanning in GitLab CI/CD, scheduled patching, hardened servers, key-based access with MFA, and quarterly least-privilege reviews — from NetFX Tech in Irvine, CA."
+>
+  <PageIntro
+    code="2.4"
+    label="security & compliance"
+    title="Security as a discipline, not a product we resell"
+    lede="We won't sell you a fear-based bundle with a silver logo. Security at NetFX is a set of controls applied to everything we run — written down here, so you can hold us to them."
+  />
+
+  <section class="section">
+    <div class="container">
+      <SectionHead code="2.4.a" label="controls" title="The hardening checklist, published" />
+      <div class="control-grid">
+        {
+          controls.map((c) => (
+            <div class="panel control">
+              <p class="kicker">{c.area}</p>
+              <ul>
+                {c.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark">
+    <div class="container">
+      <SectionHead code="2.4.b" label="compliance" title="When your customers audit you" />
+      <p class="comp-body">
+        Manufacturers and distributors increasingly get security questionnaires from their large
+        customers and insurers. Because our controls are documented and our logs are centralized,
+        answering them stops being a fire drill: we provide the evidence — patch records, access
+        reviews, backup and restore reports — and sit in on the call if you want us there. If you
+        need a formal framework (SOC 2, CMMC, ISO 27001), we implement the technical controls and
+        work alongside your auditor; we are engineers, not a certification mill, and we will say
+        plainly which parts need a specialist.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead code="2.4.c" label="honesty" title="What we will not sell you" />
+      <p>
+        No seat-licensed antivirus bundles marked up 40%. No "dark web monitoring" theater. No
+        incident-response retainer for incidents our own controls should prevent. If a product
+        genuinely fits — an EDR agent, a password manager for your team — we recommend it at
+        cost and say why. The recurring fee pays for engineering, not for reselling.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Find out what an attacker would find."
+    body="In the review call we check the basics that actually get companies hurt: exposed services, stale accounts, unpatched edges, and untested backups. Twenty minutes, plain answers."
+  />
+</BaseLayout>
+
+<style>
+  .control-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-5);
+  }
+
+  .control ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .control li {
+    font-size: var(--text-sm);
+    padding-block: var(--s-3);
+    border-bottom: var(--border);
+    max-width: none;
+  }
+
+  .control li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .control li::before {
+    content: '✓ ';
+    color: var(--status-ok-text);
+  }
+
+  .comp-body {
+    color: var(--soft-on-dark);
+    max-width: var(--measure);
+  }
+
+  @media (max-width: 720px) {
+    .control-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

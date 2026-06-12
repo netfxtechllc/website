@@ -1,0 +1,72 @@
+---
+import { SITE } from '../lib/site';
+
+interface Props {
+  title?: string;
+  body?: string;
+}
+
+const {
+  title = 'Find out what your infrastructure looks like to an engineer.',
+  body = 'A 20-minute call. We look at your ERP, your backups, and your single points of failure, and tell you plainly what we see — whether or not you hire us.',
+} = Astro.props;
+---
+
+<section class="band-dark cta-band">
+  <div class="container cta-grid">
+    <div class="flow">
+      <p class="kicker">next step</p>
+      <h2>{title}</h2>
+      <p class="cta-body">{body}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn" href="/contact/">Book a 20-minute infrastructure review</a>
+      <p class="console-text cta-direct">
+        <span class="t">or direct:</span>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    padding-block: var(--s-8);
+  }
+
+  .cta-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--s-7);
+    align-items: center;
+  }
+
+  .cta-band h2 {
+    max-width: 20ch;
+  }
+
+  .cta-body {
+    color: var(--soft-on-dark);
+    max-width: 52ch;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    align-items: flex-start;
+  }
+
+  .cta-direct {
+    display: flex;
+    gap: var(--s-2);
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 800px) {
+    .cta-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-6);
+    }
+  }
+</style>

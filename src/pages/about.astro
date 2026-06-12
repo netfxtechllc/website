@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const principles = [
+  {
+    name: 'Small and senior, on purpose',
+    body: 'Every person here can architect a system and then be on call for it. We grow by adding engineers of that caliber or not at all — a helpdesk tier would break the one promise that matters: you talk to the person who built it.',
+  },
+  {
+    name: 'Automate, then charge less for it',
+    body: 'We engineer ourselves out of repetitive work. When a task is automated away, it leaves the scope document — that keeps our incentives pointed at your outcomes instead of your ticket count.',
+  },
+  {
+    name: 'Boring is the deliverable',
+    body: 'Good infrastructure is uneventful. We rehearse failures before they happen so the real ones read like log lines. The product we sell is the quiet 2am.',
+  },
+  {
+    name: 'Write everything down',
+    body: 'Architecture, runbooks, decisions, and monthly reports — in plain language, in your hands. Documentation is also our exit guarantee: if you can leave easily, we have to stay good.',
+  },
+];
+---
+
+<BaseLayout
+  title="About — a small senior engineering team in Irvine, CA | NetFX Tech"
+  description="NetFX Tech is a small, senior managed services team in Irvine, California, serving Orange County manufacturers and industrial distributors. No ticket tiers, no offshore queues — the engineer who built your system answers the phone."
+>
+  <PageIntro
+    code="05"
+    label="about"
+    title="A small engineering team that decided MSPs were doing it backwards"
+    lede="NetFX Tech, LLC is based in Irvine, California. We started this company because we kept watching the same movie: businesses paying monthly fees for ticket queues, while their actual infrastructure — the database, the backups, the ERP — quietly rotted."
+  />
+
+  <section class="section">
+    <div class="container story-grid">
+      <div class="flow">
+        <p>
+          The standard MSP model is built around tickets: route the call to the cheapest person
+          who might solve it, close it fast, bill the contract. It works fine for password resets.
+          It fails completely for the systems a manufacturing or distribution business actually
+          runs on — the ERP that takes every order, the database under it, the integrations
+          holding it together. Those are products, and products need engineers who own them.
+        </p>
+        <p>
+          So that's the company we built. A small senior team in Orange County that runs
+          business-critical infrastructure — clustered databases, Odoo ERP, automation pipelines —
+          for companies within driving distance, with the discipline of a software product team:
+          version control, staging environments, rehearsed changes, measured results.
+        </p>
+        <p>
+          We are deliberately not for everyone. If you want the cheapest possible seat-count
+          contract, we'll lose that bid every time. If your operations stop when your ERP does,
+          we're the call to make.
+        </p>
+      </div>
+      <ul class="fact-list console-text">
+        <li><span class="t">legal entity</span> NetFX Tech, LLC</li>
+        <li><span class="t">based</span> Irvine, California</li>
+        <li><span class="t">serving</span> Orange County &amp; SoCal</li>
+        <li><span class="t">team</span> small, senior, no tiers</li>
+        <li><span class="t">verticals</span> manufacturing, distribution, import/export</li>
+        <li><span class="t">stack</span> PostgreSQL · Odoo · Docker · n8n</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band-dark">
+    <div class="container">
+      <SectionHead code="5.a" label="principles" title="Four rules we run the company on" />
+      <div class="principle-grid">
+        {
+          principles.map((p) => (
+            <div class="flow">
+              <h3>{p.name}</h3>
+              <p class="principle-body">{p.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Meet the engineer you'd actually be working with."
+    body="The person on the review call is the person who would run your systems. Ask anything — including the questions on our How We Work page that other MSPs dodge."
+  />
+</BaseLayout>
+
+<style>
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--s-8);
+    align-items: start;
+  }
+
+  .fact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--paper-raised);
+  }
+
+  .fact-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+    border-bottom: var(--border);
+    max-width: none;
+  }
+
+  .fact-list li:last-child {
+    border-bottom: none;
+  }
+
+  .fact-list .t {
+    color: var(--ink-soft);
+    flex: none;
+  }
+
+  .principle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-7);
+  }
+
+  .principle-body {
+    color: var(--soft-on-dark);
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 800px) {
+    .story-grid,
+    .principle-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-6);
+    }
+  }
+</style>

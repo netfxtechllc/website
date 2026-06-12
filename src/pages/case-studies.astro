@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const studies = [
+  {
+    id: 'cs-01',
+    code: 'CS-01',
+    client: 'Industrial distributor, ~60 staff, Southern California',
+    title: 'The 2:14am database failure nobody noticed',
+    situation:
+      'Their ERP ran on a single database server — the classic setup. It had been "fine for years," which is what every single point of failure says right up until it isn\'t. A previous outage had cost them a full day of order entry and a very uncomfortable call with their largest customer.',
+    built: [
+      'Replaced the lone server with a three-node PostgreSQL cluster managed by Patroni and etcd, spread across two datacenters',
+      'Put HAProxy in front so applications always find the current primary without reconfiguration',
+      'Added monitoring on replication lag and failover events, paging our on-call engineer',
+      'Rehearsed node failure in staging until the runbook was boring',
+    ],
+    result:
+      'Months later, the primary node died at 2:14am — hardware, not hypothetical. Automatic failover completed in 4.2 seconds. No orders lost, no late-night calls, no morning crisis. The client read about it in our incident note over coffee.',
+    metrics: [
+      ['failover time', '4.2 seconds, automatic'],
+      ['orders lost', 'zero'],
+      ['humans woken up', 'one — ours, to verify'],
+    ],
+  },
+  {
+    id: 'cs-02',
+    code: 'CS-02',
+    client: 'Manufacturer, ~100 staff, Orange County',
+    title: 'Odoo 18 → 19, over one weekend, with the order desk open Monday',
+    situation:
+      'Heavily customized Odoo 18 — custom MRP workflows, EDI with their largest customers, years of accumulated modules. They needed version 19, but the previous integrator quoted a multi-week freeze on changes and could not say what would break. For a plant that enters orders every business day, that answer was the problem.',
+    built: [
+      'Ported and tested every custom module against Odoo 19 in a staging copy of production',
+      'Ran two timed full-dress rehearsals, fixing every issue found, with key users validating real workflows',
+      'Scheduled the production migration for a weekend: freeze Friday evening, migrate Saturday, client acceptance Sunday',
+      'Kept a rollback path armed through the following week',
+    ],
+    result:
+      'Cutover confirmed Sunday at 4pm, two hours ahead of the go/no-go deadline. Monday at 7am the order desk opened on Odoo 19. No order-entry interruption, no emergency fixes in week one, and the rollback plan was retired unused.',
+    metrics: [
+      ['order-entry downtime', 'zero business hours'],
+      ['rehearsals before cutover', '2 full, timed'],
+      ['week-one emergency fixes', 'none'],
+    ],
+  },
+  {
+    id: 'cs-03',
+    code: 'CS-03',
+    client: 'Import/export firm, ~25 staff, Southern California',
+    title: '40 hours a month of inbox triage, deleted from the org chart',
+    situation:
+      'Vendor invoices, shipping documents, and customer requests all arrived in shared inboxes. Two employees spent a combined ~40 hours per month opening attachments, retyping data into the ERP, and forwarding mail to whoever seemed right. Documents went missing; data entry lagged shipments by days.',
+    built: [
+      'Self-hosted n8n on their infrastructure, watching the shared inboxes',
+      'AI-assisted parsing of invoices and shipping documents, validated against purchase orders in Odoo',
+      'Automatic creation of draft bills, shipment updates, and tasks — with low-confidence items flagged for human review instead of guessed',
+      'A measured baseline first, so the result would be a number, not an impression',
+    ],
+    result:
+      'Roughly 40 hours per month of manual triage eliminated. ERP data now lags reality by hours instead of days, and the two employees moved to work that needs judgment. The review queue catches the genuinely ambiguous documents — about one in twenty.',
+    metrics: [
+      ['manual triage removed', '~40 hours/month'],
+      ['data-entry lag', 'days → hours'],
+      ['documents needing human review', '~5%'],
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Case studies — measured results from real engagements | NetFX Tech"
+  description="Three engagements, written like incident reports: a 4.2-second automatic database failover, an Odoo 18→19 migration with zero order-entry downtime, and 40 hours/month of email triage automated away."
+>
+  <PageIntro
+    code="04"
+    label="results"
+    title="Written like incident reports, because that's what we trust"
+    lede="Client names are withheld — our clients' infrastructure details are nobody else's business — but every number here is real and we'll discuss any of these engagements in detail on a call."
+  />
+
+  <section class="section">
+    <div class="container study-list">
+      {
+        studies.map((s) => (
+          <article class="panel study" id={s.id}>
+            <header class="study-head">
+              <p class="kicker">{s.code}</p>
+              <p class="study-client console-text">{s.client}</p>
+              <h2>{s.title}</h2>
+            </header>
+
+            <div class="study-body">
+              <div class="study-block">
+                <h3 class="study-label console-text">situation</h3>
+                <p>{s.situation}</p>
+              </div>
+
+              <div class="study-block">
+                <h3 class="study-label console-text">what we built</h3>
+                <ul>
+                  {s.built.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="study-block">
+                <h3 class="study-label console-text">result</h3>
+                <p>{s.result}</p>
+              </div>
+            </div>
+
+            <dl class="study-metrics console-text">
+              {s.metrics.map(([k, v]) => (
+                <div class="metric">
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand
+    title="Want the unredacted version?"
+    body="On a call we can walk through any of these engagements in as much technical depth as you like — architecture, timelines, what went wrong along the way, and what it cost."
+  />
+</BaseLayout>
+
+<style>
+  .study-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-8);
+  }
+
+  .study {
+    scroll-margin-top: 96px;
+  }
+
+  .study-head h2 {
+    margin-block-start: var(--s-2);
+    max-width: 26ch;
+  }
+
+  .study-client {
+    color: var(--ink-soft);
+    margin-block-end: var(--s-2);
+  }
+
+  .study-body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-6);
+    margin-block-start: var(--s-6);
+  }
+
+  .study-label {
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-block-end: var(--s-3);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+
+  .study-block p,
+  .study-block li {
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .study-block:last-child p {
+    color: var(--ink);
+  }
+
+  .study-block ul {
+    margin: 0;
+    padding-inline-start: 1.1em;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+  }
+
+  .study-block li::marker {
+    color: var(--signal);
+  }
+
+  .study-metrics {
+    display: flex;
+    gap: var(--s-6);
+    flex-wrap: wrap;
+    margin: var(--s-6) 0 0;
+    padding-block-start: var(--s-4);
+    border-top: var(--border);
+  }
+
+  .metric dt {
+    color: var(--ink-soft);
+  }
+
+  .metric dd {
+    margin: 0;
+    color: var(--pine);
+    font-weight: 600;
+  }
+
+  @media (max-width: 800px) {
+    .study-body {
+      grid-template-columns: 1fr;
+      gap: var(--s-5);
+    }
+  }
+</style>

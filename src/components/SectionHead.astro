@@ -1,0 +1,24 @@
+---
+interface Props {
+  code: string; // runbook code, e.g. "02"
+  label: string; // mono label, e.g. "services"
+  title: string;
+}
+
+const { code, label, title } = Astro.props;
+---
+
+<div class="section-head">
+  <p class="kicker">{code} / {label}</p>
+  <h2>{title}</h2>
+</div>
+
+<style>
+  .section-head {
+    margin-block-end: var(--s-6);
+  }
+
+  .section-head h2 {
+    max-width: 24ch;
+  }
+</style>

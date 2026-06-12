@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { SITE } from '../lib/site';
+---
+
+<BaseLayout
+  title="Privacy policy | NetFX Tech"
+  description="How NetFX Tech, LLC handles information collected through this website: what we collect, why, and who to contact about it."
+>
+  <PageIntro
+    code="07"
+    label="privacy"
+    title="Privacy policy"
+    lede="The short, honest version. This page is a working draft and should be reviewed by counsel before launch."
+  />
+
+  <section class="section">
+    <div class="container flow privacy-body">
+      <h2>What this site collects</h2>
+      <p>
+        This website serves static pages and sets no tracking cookies. We do not run third-party
+        analytics, advertising pixels, or social media embeds. Fonts and all assets are served
+        from our own infrastructure — your visit here is not reported to anyone else.
+      </p>
+
+      <h2>The contact form</h2>
+      <p>
+        If you submit the contact form, we receive the information you typed: your name, email,
+        company, and message. We use it to reply to you and for nothing else. We do not sell,
+        rent, or share it, and we do not add you to a newsletter you didn't ask for.
+      </p>
+
+      <h2>Server logs</h2>
+      <p>
+        Like nearly every web server, ours records standard access logs (IP address, requested
+        page, timestamp) for security and reliability purposes. Logs are retained briefly and
+        reviewed only when something needs investigating.
+      </p>
+
+      <h2>Questions or removal requests</h2>
+      <p>
+        Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and a person will answer. If you
+        want correspondence you've sent us deleted, say so and we'll confirm when it's done.
+      </p>
+
+      <p class="privacy-meta">
+        {SITE.legalName} · {SITE.city}, {SITE.region} · Last updated June 2026
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy-body h2 {
+    font-size: var(--text-lg);
+    margin-block-start: var(--s-5);
+  }
+
+  .privacy-meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-soft);
+    border-top: var(--border);
+    padding-block-start: var(--s-4);
+    margin-block-start: var(--s-6);
+  }
+</style>

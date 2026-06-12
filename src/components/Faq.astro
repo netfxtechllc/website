@@ -1,0 +1,82 @@
+---
+interface Props {
+  items: { q: string; a: string }[];
+}
+
+const { items } = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<div class="faq">
+  {
+    items.map((item) => (
+      <details class="faq-item">
+        <summary>
+          <span>{item.q}</span>
+          <span class="faq-marker" aria-hidden="true">
+            +
+          </span>
+        </summary>
+        <p>{item.a}</p>
+      </details>
+    ))
+  }
+</div>
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+<style>
+  .faq {
+    display: flex;
+    flex-direction: column;
+    border-top: var(--border);
+  }
+
+  .faq-item {
+    border-bottom: var(--border);
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-4);
+    cursor: pointer;
+    list-style: none;
+    padding: var(--s-4) var(--s-2);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-lg);
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary:hover {
+    color: var(--signal);
+  }
+
+  .faq-marker {
+    font-family: var(--font-mono);
+    color: var(--signal);
+    flex: none;
+  }
+
+  .faq-item[open] .faq-marker {
+    rotate: 45deg;
+  }
+
+  .faq-item p {
+    padding: 0 var(--s-2) var(--s-5);
+    color: var(--ink-soft);
+  }
+</style>

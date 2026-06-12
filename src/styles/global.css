@@ -1,0 +1,546 @@
+/* ==========================================================================
+   NetFX Tech — global stylesheet
+   Token system, base typography, shared components. See DESIGN.md.
+   ========================================================================== */
+
+/* --- Tokens ------------------------------------------------------------- */
+
+:root {
+  /* Color */
+  --ink: #15201e;
+  --pine: #1e3d38;
+  --pine-deep: #16302c;
+  --paper: #eff2ee;
+  --paper-raised: #f7f9f6;
+  --mist: #d9e0d9;
+  --signal: #a8531a;
+  --signal-hi: #f2b04a;
+  --status-ok: #2e8c63;
+  --status-ok-text: #1e6b49;
+  --ink-soft: #45524e;
+  --paper-on-dark: #e9eee9;
+  --soft-on-dark: #a9bcb4;
+
+  /* Type */
+  --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font-body: 'Public Sans Variable', 'Public Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.9rem;
+  --text-base: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  --text-xl: clamp(1.35rem, 1.2rem + 0.7vw, 1.7rem);
+  --text-2xl: clamp(1.7rem, 1.45rem + 1.2vw, 2.3rem);
+  --text-3xl: clamp(2.1rem, 1.7rem + 1.9vw, 3rem);
+  --text-display: clamp(2.3rem, 1.6rem + 3.6vw, 4.1rem);
+
+  /* Space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* Shape */
+  --radius: 2px;
+  --border: 1.5px solid var(--mist);
+  --border-strong: 1.5px solid var(--pine);
+
+  --measure: 64ch;
+  --container: 1180px;
+}
+
+/* --- Reset & base --------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  font-weight: 400;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: var(--text-2xl);
+}
+
+h3 {
+  font-size: var(--text-xl);
+}
+
+h4 {
+  font-size: var(--text-lg);
+}
+
+p,
+li {
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--signal);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--pine);
+}
+
+strong {
+  font-weight: 600;
+  color: var(--pine);
+}
+
+code,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+::selection {
+  background: var(--signal-hi);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--s-4);
+  top: var(--s-4);
+  z-index: 100;
+  background: var(--pine);
+  color: var(--paper-on-dark);
+  padding: var(--s-2) var(--s-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* --- Layout helpers ------------------------------------------------------- */
+
+.container {
+  width: min(100% - 2 * var(--s-5), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--s-9);
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding-block: var(--s-8);
+  }
+}
+
+.flow > * + * {
+  margin-block-start: var(--s-4);
+}
+
+/* Dark "console" band */
+.band-dark {
+  background: var(--pine);
+  color: var(--paper-on-dark);
+}
+
+.band-dark h2,
+.band-dark h3,
+.band-dark h4 {
+  color: #fff;
+}
+
+.band-dark strong {
+  color: #fff;
+}
+
+.band-dark a {
+  color: var(--signal-hi);
+}
+
+.band-dark a:hover {
+  color: #fff;
+}
+
+.band-dark ::selection {
+  background: var(--signal-hi);
+  color: var(--pine-deep);
+}
+
+/* --- Runbook section header ----------------------------------------------- */
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--signal);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-block-end: var(--s-4);
+}
+
+.kicker::after {
+  content: '';
+  height: 1.5px;
+  width: var(--s-7);
+  background: currentcolor;
+  opacity: 0.45;
+}
+
+.band-dark .kicker {
+  color: var(--signal-hi);
+}
+
+/* --- Panels with corner registration ticks -------------------------------- */
+
+.panel {
+  position: relative;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  padding: var(--s-6);
+}
+
+.panel::before,
+.panel::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.panel::before {
+  top: -5px;
+  left: -5px;
+  border-top: 1.5px solid var(--pine);
+  border-left: 1.5px solid var(--pine);
+}
+
+.panel::after {
+  bottom: -5px;
+  right: -5px;
+  border-bottom: 1.5px solid var(--pine);
+  border-right: 1.5px solid var(--pine);
+}
+
+.band-dark .panel {
+  background: var(--pine-deep);
+  border-color: #34534d;
+}
+
+.band-dark .panel::before,
+.band-dark .panel::after {
+  border-color: var(--signal-hi);
+}
+
+/* --- Buttons ---------------------------------------------------------------
+   Button labels say what happens. Two variants per surface. */
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: var(--text-sm);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border-radius: var(--radius);
+  padding: var(--s-3) var(--s-5);
+  border: 1.5px solid var(--pine);
+  background: var(--pine);
+  color: var(--paper-on-dark);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.btn:hover {
+  background: var(--pine-deep);
+  color: #fff;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--pine);
+}
+
+.btn-ghost:hover {
+  background: var(--pine);
+  color: var(--paper-on-dark);
+}
+
+.band-dark .btn {
+  background: var(--signal-hi);
+  border-color: var(--signal-hi);
+  color: var(--pine-deep);
+}
+
+.band-dark .btn:hover {
+  background: #f7c46f;
+  border-color: #f7c46f;
+  color: var(--ink);
+}
+
+.band-dark .btn-ghost {
+  background: transparent;
+  border-color: var(--soft-on-dark);
+  color: var(--paper-on-dark);
+}
+
+.band-dark .btn-ghost:hover {
+  border-color: var(--signal-hi);
+  color: var(--signal-hi);
+}
+
+/* --- Status dot ------------------------------------------------------------ */
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-ok);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot-live {
+    animation: dot-breathe 2.6s ease-in-out infinite;
+  }
+
+  @keyframes dot-breathe {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
+/* --- Mono data table -------------------------------------------------------- */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.data-table caption {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-block-end: var(--s-3);
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--s-3) var(--s-4);
+  border: var(--border);
+}
+
+.data-table th {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  background: var(--mist);
+  color: var(--ink);
+}
+
+.data-table td {
+  background: var(--paper-raised);
+}
+
+/* Mobile: tables collapse to stacked rows */
+@media (max-width: 640px) {
+  .data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .data-table tr {
+    display: block;
+    border: var(--border);
+    margin-block-end: var(--s-4);
+  }
+
+  .data-table td {
+    display: block;
+    border: none;
+    border-bottom: 1px solid var(--mist);
+  }
+
+  .data-table td:last-child {
+    border-bottom: none;
+  }
+
+  .data-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-block-end: var(--s-1);
+  }
+}
+
+/* --- Forms ------------------------------------------------------------------ */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper-raised);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--s-3) var(--s-4);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 0;
+  border-color: var(--pine);
+}
+
+.field-error {
+  font-size: var(--text-sm);
+  color: var(--signal);
+  display: none;
+}
+
+.field[data-invalid] .field-error {
+  display: block;
+}
+
+.field[data-invalid] input,
+.field[data-invalid] textarea {
+  border-color: var(--signal);
+}
+
+/* --- Console / log styling (signature element + echoes) --------------------- */
+
+.console-text {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+}
+
+.console-text .t {
+  color: var(--soft-on-dark);
+}
+
+.console-text .ok {
+  color: #7fd0a8;
+}
+
+.console-text .svc {
+  color: var(--signal-hi);
+}
+
+/* --- Motion ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

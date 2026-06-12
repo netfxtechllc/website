@@ -1,0 +1,162 @@
+---
+import { NAV, SITE } from '../lib/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="/" aria-label={`${SITE.name} — home`}>
+      <img class="brand-logo" src="/logo.svg" alt="NetFX Tech" width="800" height="228" />
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav-cta">
+          <a class="btn" href="/contact/">Book a 20-minute review</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--paper);
+    border-bottom: var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    min-height: 64px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex: none;
+  }
+
+  .brand-logo {
+    height: 48px;
+    width: auto;
+  }
+
+  @media (max-width: 880px) {
+    .brand-logo {
+      height: 40px;
+    }
+  }
+
+  .site-nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: var(--s-5);
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav a:not(.btn) {
+    font-family: var(--font-display);
+    font-weight: 550;
+    font-size: var(--text-sm);
+    color: var(--ink);
+    text-decoration: none;
+    padding-block: var(--s-2);
+    border-bottom: 1.5px solid transparent;
+  }
+
+  .site-nav a:not(.btn):hover {
+    color: var(--signal);
+  }
+
+  .site-nav a[aria-current='page'] {
+    border-bottom-color: var(--signal);
+  }
+
+  .nav-toggle {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: none;
+    border: var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--pine);
+    padding: var(--s-2) var(--s-4);
+    cursor: pointer;
+  }
+
+  @media (max-width: 880px) {
+    .nav-toggle {
+      display: block;
+    }
+
+    .site-nav {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto 0;
+      background: var(--paper);
+      border-bottom: var(--border);
+      padding: var(--s-4) var(--s-5) var(--s-6);
+    }
+
+    .site-nav.open {
+      display: block;
+    }
+
+    .site-nav ul {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--s-2);
+    }
+
+    .site-nav a:not(.btn) {
+      display: block;
+      padding: var(--s-3) 0;
+      font-size: var(--text-base);
+    }
+
+    .nav-cta {
+      margin-top: var(--s-3);
+    }
+
+    .nav-cta .btn {
+      display: block;
+      text-align: center;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(Boolean(open)));
+    toggle.querySelector('.nav-toggle-label')!.textContent = open ? 'Close' : 'Menu';
+  });
+</script>

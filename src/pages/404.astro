@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+---
+
+<BaseLayout
+  title="404 — page not found | NetFX Tech"
+  description="The page you requested doesn't exist. Incident logged, resolution suggested."
+>
+  <section class="section">
+    <div class="container">
+      <div class="panel band-dark notfound">
+        <p class="console-text nf-log">
+          <span class="t">{new Date().toISOString().slice(0, 10)}</span>
+          <span class="svc">nginx</span> GET — <strong>404 Not Found</strong>
+        </p>
+        <h1>This page doesn't exist. We monitor for that sort of thing.</h1>
+        <p class="nf-body">
+          Either the link was wrong, or we moved something and missed a redirect — if it's the
+          second one, <a href={`mailto:${SITE.email}`}>tell us</a> and we'll fix it the way we fix
+          everything: with a post-mortem and a redirect rule.
+        </p>
+        <div class="nf-actions">
+          <a class="btn" href="/">Back to the homepage</a>
+          <a class="btn btn-ghost" href="/services/">See what we do</a>
+        </div>
+        <p class="console-text nf-status">
+          <span class="dot dot-live"></span> everything else is operational
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding: var(--s-8) var(--s-7);
+  }
+
+  .nf-log {
+    margin-block-end: var(--s-5);
+    color: var(--soft-on-dark);
+  }
+
+  .nf-log strong {
+    color: var(--signal-hi);
+  }
+
+  .notfound h1 {
+    max-width: 20ch;
+    font-size: var(--text-3xl);
+  }
+
+  .nf-body {
+    margin-block-start: var(--s-4);
+    color: var(--soft-on-dark);
+    max-width: 52ch;
+  }
+
+  .nf-actions {
+    display: flex;
+    gap: var(--s-4);
+    flex-wrap: wrap;
+    margin-block-start: var(--s-6);
+  }
+
+  .nf-status {
+    margin-block-start: var(--s-6);
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    color: var(--soft-on-dark);
+  }
+
+  @media (max-width: 720px) {
+    .notfound {
+      padding: var(--s-6) var(--s-5);
+    }
+  }
+</style>

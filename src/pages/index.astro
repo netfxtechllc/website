@@ -1,0 +1,414 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConsoleHero from '../components/ConsoleHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const services = [
+  {
+    n: '2.1',
+    title: 'Odoo ERP — hosting, customization, migrations',
+    href: '/services/odoo-erp/',
+    blurb:
+      'We host, harden, customize, and migrate Odoo for manufacturers and distributors. Version upgrades happen over a weekend, timed around your order desk — not the other way around.',
+    scope: [
+      'Self-hosted Odoo on HA infrastructure we run',
+      'Python/XML customization with versioned, tested code',
+      'Production migrations (e.g. Odoo 18 → 19) with rehearsed cutover',
+    ],
+    spearhead: true,
+  },
+  {
+    n: '2.2',
+    title: 'Managed infrastructure & cloud',
+    href: '/services/managed-infrastructure/',
+    blurb:
+      'PostgreSQL clusters with automatic failover, reverse proxies with automated SSL, private networking, and monitoring that pages us before you notice.',
+    scope: [
+      'HA PostgreSQL (Patroni/etcd) with tested failover',
+      'Nightly backups with verified restore tests',
+      'Tailscale private networking, Elastic observability',
+    ],
+  },
+  {
+    n: '2.3',
+    title: 'Automation & AI workflows',
+    href: '/services/automation-ai/',
+    blurb:
+      'n8n pipelines that turn email and documents into structured ERP data. We engineer ourselves out of repetitive work, and yours too.',
+    scope: [
+      'Email → task and document → ERP record pipelines',
+      'API integrations between the systems you already own',
+      'AI-assisted parsing with human review where it matters',
+    ],
+  },
+  {
+    n: '2.4',
+    title: 'Security & compliance',
+    href: '/services/security-compliance/',
+    blurb:
+      'Patching on a schedule, access control with an audit trail, and CI/CD pipelines that scan every change before it ships.',
+    scope: [
+      'Automated security scanning in GitLab CI/CD',
+      'Hardened images, scheduled patching, key-based access',
+      'Least-privilege access reviews, documented quarterly',
+    ],
+  },
+];
+
+const claims = [
+  {
+    title: 'You call, the engineer who built it answers',
+    body: 'No tier-1 script readers, no offshore queue. NetFX is a small senior team, and the person on the phone has root on your systems and the context to use it.',
+    receipt: 'receipt: one named lead engineer per client, in the contract',
+  },
+  {
+    title: 'Failovers are drills here, not emergencies',
+    body: 'Your database runs as a cluster with automatic failover, and we rehearse the failure before it happens. When a primary node dies, the handoff takes seconds.',
+    receipt: 'receipt: pg failover in production — 4.2s, zero orders lost',
+  },
+  {
+    title: 'We automate the work, then stop billing for it',
+    body: 'Flat monthly engagements, scoped in writing. When we automate a task away, your bill does not quietly stay the same — the scope document changes.',
+    receipt: "receipt: what's included is published on this site",
+  },
+];
+
+const proof = [
+  {
+    code: 'CS-01',
+    title: 'Zero-downtime database failover for an industrial distributor',
+    result: 'Primary node lost at 2:14am. Automatic failover in 4.2 seconds. The morning shift never knew.',
+    href: '/case-studies/#cs-01',
+  },
+  {
+    code: 'CS-02',
+    title: 'Odoo 18 → 19 migration over one weekend',
+    result: 'A SoCal manufacturer cut over Sunday night. Monday order entry opened on time, on the new version.',
+    href: '/case-studies/#cs-02',
+  },
+  {
+    code: 'CS-03',
+    title: '40 hours a month of email triage, eliminated',
+    result: 'An import/export firm replaced manual inbox sorting with an n8n pipeline that files documents into the ERP itself.',
+    href: '/case-studies/#cs-03',
+  },
+];
+---
+
+<BaseLayout
+  title="NetFX Tech — Managed infrastructure & Odoo ERP for Southern California | Irvine, CA"
+  description="NetFX Tech runs ERP and infrastructure for Orange County manufacturers and distributors: HA PostgreSQL, Odoo hosting and migrations, n8n automation, and security — with a senior engineer on the line, not a ticket queue."
+>
+  <section class="hero">
+    <div class="container">
+      <p class="kicker">01 / thesis</p>
+      <h1>We run your ERP and infrastructure like a product, not a ticket queue.</h1>
+      <p class="hero-lede">
+        NetFX Tech is a senior engineering team in Irvine. We keep Odoo ERP, databases, and
+        networks running for Southern California manufacturers, distributors, and industrial B2B
+        companies — with automatic failover, backups we actually restore-test, and one engineer
+        who answers for all of it.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="/contact/">Book a 20-minute infrastructure review</a>
+        <a class="btn btn-ghost" href="/how-we-work/">See what an engagement includes</a>
+      </div>
+    </div>
+    <div class="container hero-console">
+      <ConsoleHero />
+      <p class="console-caption console-text">
+        <span class="t">fig. 1 —</span> a quiet night in production. that's the product.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead code="02" label="services" title="Four things, done with depth" />
+      <p class="section-lede">
+        We don't sell a menu of forty services. We run four disciplines well, for companies whose
+        operations stop when the ERP does.
+      </p>
+      <div class="service-grid">
+        {
+          services.map((s) => (
+            <article class={`panel service-card${s.spearhead ? ' spearhead' : ''}`}>
+              <p class="kicker">{s.n}{s.spearhead ? ' / spearhead' : ''}</p>
+              <h3>
+                <a href={s.href}>{s.title}</a>
+              </h3>
+              <p>{s.blurb}</p>
+              <ul>
+                {s.scope.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <p class="service-more">
+                <a href={s.href}>Read the full scope</a>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark">
+    <div class="container">
+      <SectionHead code="03" label="difference" title="Why companies leave their MSP for us" />
+      <div class="claims-grid">
+        {
+          claims.map((c) => (
+            <div class="claim flow">
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+              <p class="console-text claim-receipt">{c.receipt}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead code="04" label="proof" title="Results, written like incident reports" />
+      <div class="proof-grid">
+        {
+          proof.map((p) => (
+            <a class="panel proof-card" href={p.href}>
+              <p class="kicker">{p.code}</p>
+              <h3>{p.title}</h3>
+              <p>{p.result}</p>
+              <p class="proof-more">Read the full report</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section how-strip">
+    <div class="container how-grid">
+      <div>
+        <SectionHead code="05" label="engagement" title="A flat monthly engagement, scoped in writing" />
+        <p>
+          Onboarding takes about two weeks: audit, document, stabilize, then steady state. You get
+          a named lead engineer, a response-time commitment, and a scope document that says
+          exactly what's included and what's billable. <a href="/how-we-work/">The whole model is
+          published here</a> — most MSPs make you sit through a sales call to learn this much.
+        </p>
+      </div>
+      <ol class="how-steps console-text">
+        <li><span class="t">wk 1</span> audit &amp; document everything we find</li>
+        <li><span class="t">wk 2</span> stabilize: backups, monitoring, access</li>
+        <li><span class="t">wk 3+</span> steady state: run, patch, improve</li>
+        <li><span class="t">always</span> one engineer accountable, by name</li>
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--s-8) var(--s-9);
+    border-bottom: var(--border);
+  }
+
+  .hero h1 {
+    max-width: 21ch;
+  }
+
+  .hero-lede {
+    margin-block-start: var(--s-5);
+    font-size: var(--text-lg);
+    color: var(--ink-soft);
+    max-width: 58ch;
+  }
+
+  .hero-actions {
+    margin-block-start: var(--s-6);
+    display: flex;
+    gap: var(--s-4);
+    flex-wrap: wrap;
+  }
+
+  .hero-console {
+    margin-block-start: var(--s-7);
+  }
+
+  .console-caption {
+    margin-block-start: var(--s-3);
+    color: var(--ink-soft);
+  }
+
+  .console-caption .t {
+    color: var(--signal);
+  }
+
+  .section-lede {
+    color: var(--ink-soft);
+    margin-block-start: calc(-1 * var(--s-4));
+    margin-block-end: var(--s-6);
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-5);
+  }
+
+  .service-card .kicker {
+    margin-block-end: var(--s-3);
+  }
+
+  .service-card h3 {
+    margin-block-end: var(--s-3);
+  }
+
+  .service-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .service-card h3 a:hover {
+    color: var(--signal);
+  }
+
+  .service-card > p {
+    color: var(--ink-soft);
+  }
+
+  .service-card ul {
+    margin-block: var(--s-4);
+    padding-inline-start: 1.1em;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    font-size: var(--text-sm);
+  }
+
+  .service-card li::marker {
+    color: var(--signal);
+  }
+
+  .service-more {
+    font-size: var(--text-sm);
+  }
+
+  .spearhead {
+    grid-column: 1 / -1;
+    border-color: var(--pine);
+  }
+
+  .claims-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-7);
+  }
+
+  .claim p {
+    color: var(--soft-on-dark);
+  }
+
+  .claim-receipt {
+    color: var(--signal-hi);
+    border-top: 1px solid #34534d;
+    padding-block-start: var(--s-3);
+  }
+
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-5);
+  }
+
+  .proof-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .proof-card > p {
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  .proof-card:hover {
+    border-color: var(--pine);
+  }
+
+  .proof-card:hover h3 {
+    color: var(--signal);
+  }
+
+  .proof-more {
+    margin-top: auto;
+    color: var(--signal);
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .how-strip {
+    border-top: var(--border);
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--s-7);
+    align-items: start;
+  }
+
+  .how-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--paper-raised);
+  }
+
+  .how-steps li {
+    display: flex;
+    gap: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+    border-bottom: var(--border);
+    max-width: none;
+  }
+
+  .how-steps li:last-child {
+    border-bottom: none;
+  }
+
+  .how-steps .t {
+    color: var(--signal);
+    flex: none;
+    width: 5ch;
+  }
+
+  @media (max-width: 880px) {
+    .claims-grid,
+    .proof-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-6);
+    }
+
+    .how-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-6);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

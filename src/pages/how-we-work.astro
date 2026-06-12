@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../lib/site';
+
+const onboarding = [
+  {
+    t: 'week 1',
+    name: 'Audit & document',
+    desc: 'We inventory everything: servers, services, accounts, backups, certificates, the undocumented cron job everyone is afraid of. You get the document whether or not you proceed — it is yours.',
+  },
+  {
+    t: 'week 2',
+    name: 'Stabilize',
+    desc: 'Backups verified with a real restore. Monitoring deployed. Shared passwords replaced with keyed access. The worst single point of failure gets a mitigation plan with a date.',
+  },
+  {
+    t: 'week 3+',
+    name: 'Steady state',
+    desc: 'The monthly engagement begins: we run, patch, monitor, and improve. You see what we did in a monthly plain-language report, not a portal full of closed tickets.',
+  },
+];
+
+const included = [
+  ['Monitoring & on-call response', 'Included', '24/7 alerting; an engineer responds, not an answering service'],
+  ['Patching & maintenance windows', 'Included', 'Published schedule, change notes after every window'],
+  ['Backups & scheduled restore tests', 'Included', 'Restore-test reports filed where you can read them'],
+  ['Incidents on systems we manage', 'Included', 'If it breaks on our watch, fixing it is not billable'],
+  ['Routine requests (accounts, access, DNS…)', 'Included', 'Same-day for anything under 30 minutes'],
+  ['Quarterly review & roadmap', 'Included', 'In writing, in plain language, with costs attached'],
+  ['New projects (migrations, custom modules, new automations)', 'Quoted', 'Fixed scope and price agreed before work starts'],
+  ['Hardware & software licenses', 'At cost', 'Passed through with the invoice visible — no markup games'],
+];
+
+const faq = [
+  {
+    q: 'Is there a contract lock-in?',
+    a: 'Engagements are month-to-month after the first 90 days. We earn the renewal with the monthly report, not with a termination clause. Leaving requires 30 days notice, and offboarding is a documented procedure we start the day you ask.',
+  },
+  {
+    q: 'What exactly is included versus billable?',
+    a: 'The table on this page is the real answer, and it goes into the contract verbatim. The short version: running and fixing what we manage is included; building new things is quoted as a fixed-scope project first.',
+  },
+  {
+    q: 'What are your actual response times?',
+    a: `${SITE.responseCommitment} For a down production system, an engineer is working the problem within 15 minutes, around the clock — and for most infrastructure failures, automated recovery has already acted before the page goes out.`,
+  },
+  {
+    q: 'What happens at 2am when something breaks?',
+    a: 'Monitoring pages the on-call engineer — one of us, not a call center. For clustered systems, failover has usually already happened automatically; the engineer verifies, investigates the root cause, and you read about it in the morning instead of living it overnight.',
+  },
+  {
+    q: 'Do you outsource or subcontract the work?',
+    a: 'No. The engineers you meet during onboarding are the people with access to your systems, in California. We stay deliberately small and senior; when we grow, it is by hiring engineers, not by routing your tickets offshore.',
+  },
+  {
+    q: 'What happens if we decide to leave?',
+    a: 'You keep everything: documentation, credentials, code repositories, and exportable backups. We hand over to your new provider on a call, and access is transferred — not held hostage. An MSP that makes leaving painful is telling you how it plans to keep you.',
+  },
+  {
+    q: 'How does pricing work?',
+    a: 'A flat monthly fee scoped to your environment (servers, users, systems under management), agreed in writing. It changes when the scope changes — in either direction. When an automation removes recurring work, the scope document is updated; that is the deal.',
+  },
+];
+---
+
+<BaseLayout
+  title="How we work — engagement model, onboarding, response times | NetFX Tech"
+  description="NetFX Tech's engagement model, published: two-week onboarding, flat monthly fee, what's included vs. quoted, real response-time commitments, and answers to the questions MSP buyers actually ask."
+>
+  <PageIntro
+    code="03"
+    label="how we work"
+    title="The whole engagement model, published"
+    lede="Most MSP sites get vague exactly where it matters: what's included, what it costs to engage, and what happens when something breaks at 2am. Here are those answers, in writing."
+  />
+
+  <section class="section">
+    <div class="container">
+      <SectionHead code="3.a" label="onboarding" title="Two weeks from signature to steady state" />
+      <ol class="onboard">
+        {
+          onboarding.map((step) => (
+            <li class="panel onboard-step">
+              <p class="kicker">{step.t}</p>
+              <h3>{step.name}</h3>
+              <p>{step.desc}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band-dark">
+    <div class="container">
+      <SectionHead code="3.b" label="scope" title="What the monthly fee covers" />
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>engagement scope — this table goes into the contract verbatim</caption>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Status</th>
+              <th scope="col">Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              included.map(([item, status, detail]) => (
+                <tr>
+                  <td data-label="Item">{item}</td>
+                  <td data-label="Status">
+                    <span class={status === 'Included' ? 'tag tag-in' : 'tag'}>{status}</span>
+                  </td>
+                  <td data-label="Detail">{detail}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container resp-grid">
+      <div>
+        <SectionHead code="3.c" label="response" title="What 'responsive' means in numbers" />
+        <p>
+          {SITE.responseCommitment} A production-down incident has an engineer actively working it
+          within 15 minutes, 24/7. And because the systems we run are built to recover themselves —
+          clustered databases, monitored services, automated failover — most 2am problems are
+          resolved by the architecture before they become anyone's emergency.
+        </p>
+      </div>
+      <ul class="resp-stats console-text">
+        <li><span class="t">business hours reply</span> ≤ 1 hour</li>
+        <li><span class="t">production down, 24/7</span> engineer engaged ≤ 15 min</li>
+        <li><span class="t">routine requests</span> same day if &lt; 30 min</li>
+        <li><span class="t">who answers</span> the engineer, by name</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section faq-section">
+    <div class="container">
+      <SectionHead code="3.d" label="objections" title="The questions you should ask any MSP" />
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .onboard {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-5);
+  }
+
+  .onboard-step h3 {
+    margin-block: var(--s-2) var(--s-3);
+  }
+
+  .onboard-step p:last-child {
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--signal);
+    white-space: nowrap;
+  }
+
+  .tag-in {
+    color: var(--status-ok-text);
+  }
+
+  .resp-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--s-7);
+    align-items: start;
+  }
+
+  .resp-stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--paper-raised);
+  }
+
+  .resp-stats li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+    border-bottom: var(--border);
+    max-width: none;
+  }
+
+  .resp-stats li:last-child {
+    border-bottom: none;
+  }
+
+  .resp-stats .t {
+    color: var(--ink-soft);
+  }
+
+  .faq-section {
+    border-top: var(--border);
+  }
+
+  @media (max-width: 800px) {
+    .onboard {
+      grid-template-columns: 1fr;
+    }
+
+    .resp-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-5);
+    }
+  }
+</style>
