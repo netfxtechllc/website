@@ -4,13 +4,13 @@
 // suppressed under prefers-reduced-motion.
 ---
 
-<div class="console panel" role="img" aria-label="Monitoring console showing a healthy PostgreSQL cluster, 99.99% uptime, and a stream of routine operations log entries">
+<div class="console panel" role="img" aria-label="Monitoring console showing all client systems healthy, 99.99% uptime, and a stream of routine support and maintenance log entries">
   <div class="console-bar console-text">
     <span class="console-title"><span aria-hidden="true">▍</span>NETFX OPERATIONS CONSOLE</span>
     <span class="console-stats">
-      <span><span class="dot dot-live"></span> pg-cluster-01 PRIMARY</span>
+      <span><span class="dot dot-live"></span> all systems healthy</span>
       <span class="t">uptime 99.99%</span>
-      <span class="t">p95 184ms</span>
+      <span class="t">open alerts 0</span>
     </span>
   </div>
 
@@ -18,28 +18,28 @@
     <polyline
       points="0,40 40,38 80,41 120,36 160,39 200,30 240,34 280,37 320,22 340,46 360,28 400,33 440,31 480,36 520,26 560,34 600,30 640,35 680,29 720,32"
       fill="none"
-      stroke="#f2b04a"
+      stroke="#58b9e6"
       stroke-width="1.5"
     ></polyline>
-    <line x1="0" y1="52" x2="720" y2="52" stroke="#34534d" stroke-width="1"></line>
+    <line x1="0" y1="52" x2="720" y2="52" stroke="#29506d" stroke-width="1"></line>
   </svg>
 
   <div class="console-log console-text" aria-hidden="true" data-console-log>
-    <p><span class="t" data-ts>06:12:04</span> <span class="svc">patroni</span> pg-cluster-01: leader health check ok, replication lag 0 MB <span class="ok">[ok]</span></p>
-    <p><span class="t" data-ts>06:12:09</span> <span class="svc">certbot</span> renewed erp.client-prod.com — 89 days remaining <span class="ok">[ok]</span></p>
-    <p><span class="t" data-ts>06:12:17</span> <span class="svc">n8n</span> wf-042 "AP invoice intake": 14 documents parsed, 0 errors <span class="ok">[ok]</span></p>
-    <p><span class="t" data-ts>06:12:31</span> <span class="svc">odoo</span> cron scheduler: 6 jobs completed in 1.8s <span class="ok">[ok]</span></p>
-    <p><span class="t" data-ts>06:12:44</span> <span class="svc">haproxy</span> backend odoo-prod: 2/2 servers up <span class="ok">[ok]</span></p>
-    <p><span class="t" data-ts>06:12:58</span> <span class="svc">borg</span> nightly backup verified — restore test passed <span class="ok">[ok]</span></p>
-    <p><span class="t" data-ts>06:13:06</span> <span class="svc">tailscale</span> mesh check: all client subnets reachable <span class="ok">[ok]</span></p>
-    <p><span class="t" data-ts>06:13:19</span> <span class="svc">elastic</span> alerting: 0 open alerts across 31 monitored hosts <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:12:04</span> <span class="svc">helpdesk</span> ticket #4821 "printer offline, front office" — resolved in 9 min <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:12:09</span> <span class="svc">backup</span> nightly backup completed — restore test passed <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:12:17</span> <span class="svc">updates</span> security patches installed on 214 workstations overnight <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:12:31</span> <span class="svc">security</span> phishing email quarantined before it reached 3 inboxes <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:12:44</span> <span class="svc">network</span> wi-fi at all client sites healthy, no congestion <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:12:58</span> <span class="svc">servers</span> database failover drill completed in 4.2s — no users affected <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:13:06</span> <span class="svc">erp</span> order entry running normally, response time 0.4s <span class="ok">[ok]</span></p>
+    <p><span class="t" data-ts>06:13:19</span> <span class="svc">monitor</span> 0 open alerts across all monitored systems <span class="ok">[ok]</span></p>
   </div>
 </div>
 
 <style>
   .console {
-    background: var(--pine-deep);
-    border-color: #34534d;
+    background: var(--steel-deep);
+    border-color: #29506d;
     color: var(--paper-on-dark);
     padding: 0;
     overflow: hidden;
@@ -47,7 +47,7 @@
 
   .console::before,
   .console::after {
-    border-color: var(--signal-hi);
+    border-color: var(--accent-hi);
   }
 
   .console-bar {
@@ -57,13 +57,13 @@
     gap: var(--s-4);
     flex-wrap: wrap;
     padding: var(--s-3) var(--s-5);
-    border-bottom: 1px solid #34534d;
-    background: var(--pine);
+    border-bottom: 1px solid #29506d;
+    background: var(--steel);
   }
 
   .console-title {
     letter-spacing: 0.14em;
-    color: var(--signal-hi);
+    color: var(--accent-hi);
   }
 
   .console-stats {
@@ -81,7 +81,7 @@
   .console-spark {
     width: 100%;
     height: 64px;
-    border-bottom: 1px solid #34534d;
+    border-bottom: 1px solid #29506d;
   }
 
   .console-log {

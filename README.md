@@ -70,10 +70,10 @@ src/
     Faq.astro                 details/summary FAQ + FAQPage schema
   pages/
     index.astro               home
-    services/                 index + odoo-erp, managed-infrastructure,
-                              automation-ai, security-compliance
+    services/                 index + helpdesk-support, managed-it,
+                              business-systems, security-compliance
     how-we-work.astro         engagement model, scope table, objection FAQ
-    case-studies.astro        3 anonymized incident-report-style studies
+    case-studies.astro        5 anonymized incident-report-style studies
     about.astro  contact.astro  privacy.astro  404.astro
     sitemap.xml.ts            static sitemap endpoint
   styles/global.css           token system + shared component styles
@@ -88,7 +88,9 @@ Dockerfile, docker-compose.yml
 |------|-------|
 | **Form endpoint** — point at your backend or n8n webhook | `src/lib/site.ts` |
 | **Production domain** — confirm `www.netfxtech.com` | `astro.config.mjs` |
-| **Response commitments** — "reply ≤ 1 business hour", "engineer engaged ≤ 15 min for production-down": confirm you'll stand behind these | `src/lib/site.ts`, `how-we-work.astro` |
+| **Response commitments** — "help desk first reply ≤ 15 min, business hours" and "engineer engaged ≤ 15 min for systems-down, 24/7": confirm you'll stand behind these | `src/lib/site.ts`, `how-we-work.astro`, `services/helpdesk-support.astro` |
+| **Case studies CS-02/03/05** — school district, dental practice, and property management stories were written to be plausible from your client list; verify details and numbers before launch | `src/pages/case-studies.astro` |
+| **Naming the school district** — everything is anonymized; if the district allows being named, CS-02 gets much stronger | `src/pages/case-studies.astro` |
 | **Favicon** — still the typographic placeholder; can be cut from the logo's "FX" mark | `public/favicon.svg` |
 | **Privacy policy** — honest draft, needs counsel review | `src/pages/privacy.astro` |
 | **OG image** — pages use `summary` cards without an image; add a branded 1200×630 if you want rich link previews | `src/layouts/BaseLayout.astro` |

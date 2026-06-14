@@ -6,20 +6,21 @@
 /* --- Tokens ------------------------------------------------------------- */
 
 :root {
-  /* Color */
-  --ink: #15201e;
-  --pine: #1e3d38;
-  --pine-deep: #16302c;
-  --paper: #eff2ee;
-  --paper-raised: #f7f9f6;
-  --mist: #d9e0d9;
-  --signal: #a8531a;
-  --signal-hi: #f2b04a;
+  /* Color — derived from the NetFX logo: charcoal "Net" (#505050–#606060)
+     and azure "FX" (#106090–#2090c0). */
+  --ink: #20262b;
+  --steel: #14344c;
+  --steel-deep: #0e2737;
+  --paper: #f1f3f5;
+  --paper-raised: #fafbfc;
+  --mist: #d7dde2;
+  --accent: #136094;
+  --accent-hi: #58b9e6;
   --status-ok: #2e8c63;
   --status-ok-text: #1e6b49;
-  --ink-soft: #45524e;
-  --paper-on-dark: #e9eee9;
-  --soft-on-dark: #a9bcb4;
+  --ink-soft: #4a555e;
+  --paper-on-dark: #e8eef2;
+  --soft-on-dark: #9fb6c5;
 
   /* Type */
   --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
@@ -50,7 +51,7 @@
   /* Shape */
   --radius: 2px;
   --border: 1.5px solid var(--mist);
-  --border-strong: 1.5px solid var(--pine);
+  --border-strong: 1.5px solid var(--steel);
 
   --measure: 64ch;
   --container: 1180px;
@@ -130,19 +131,19 @@ li {
 }
 
 a {
-  color: var(--signal);
+  color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--pine);
+  color: var(--steel);
 }
 
 strong {
   font-weight: 600;
-  color: var(--pine);
+  color: var(--steel);
 }
 
 code,
@@ -152,12 +153,12 @@ kbd {
 }
 
 ::selection {
-  background: var(--signal-hi);
+  background: var(--accent-hi);
   color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--signal);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: var(--radius);
 }
@@ -167,7 +168,7 @@ kbd {
   left: var(--s-4);
   top: var(--s-4);
   z-index: 100;
-  background: var(--pine);
+  background: var(--steel);
   color: var(--paper-on-dark);
   padding: var(--s-2) var(--s-4);
   font-family: var(--font-mono);
@@ -202,7 +203,7 @@ kbd {
 
 /* Dark "console" band */
 .band-dark {
-  background: var(--pine);
+  background: var(--steel);
   color: var(--paper-on-dark);
 }
 
@@ -217,7 +218,7 @@ kbd {
 }
 
 .band-dark a {
-  color: var(--signal-hi);
+  color: var(--accent-hi);
 }
 
 .band-dark a:hover {
@@ -225,8 +226,8 @@ kbd {
 }
 
 .band-dark ::selection {
-  background: var(--signal-hi);
-  color: var(--pine-deep);
+  background: var(--accent-hi);
+  color: var(--steel-deep);
 }
 
 /* --- Runbook section header ----------------------------------------------- */
@@ -236,7 +237,7 @@ kbd {
   font-size: var(--text-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--signal);
+  color: var(--accent);
   display: flex;
   align-items: center;
   gap: var(--s-3);
@@ -252,7 +253,7 @@ kbd {
 }
 
 .band-dark .kicker {
-  color: var(--signal-hi);
+  color: var(--accent-hi);
 }
 
 /* --- Panels with corner registration ticks -------------------------------- */
@@ -277,25 +278,25 @@ kbd {
 .panel::before {
   top: -5px;
   left: -5px;
-  border-top: 1.5px solid var(--pine);
-  border-left: 1.5px solid var(--pine);
+  border-top: 1.5px solid var(--steel);
+  border-left: 1.5px solid var(--steel);
 }
 
 .panel::after {
   bottom: -5px;
   right: -5px;
-  border-bottom: 1.5px solid var(--pine);
-  border-right: 1.5px solid var(--pine);
+  border-bottom: 1.5px solid var(--steel);
+  border-right: 1.5px solid var(--steel);
 }
 
 .band-dark .panel {
-  background: var(--pine-deep);
-  border-color: #34534d;
+  background: var(--steel-deep);
+  border-color: #29506d;
 }
 
 .band-dark .panel::before,
 .band-dark .panel::after {
-  border-color: var(--signal-hi);
+  border-color: var(--accent-hi);
 }
 
 /* --- Buttons ---------------------------------------------------------------
@@ -310,37 +311,37 @@ kbd {
   text-decoration: none;
   border-radius: var(--radius);
   padding: var(--s-3) var(--s-5);
-  border: 1.5px solid var(--pine);
-  background: var(--pine);
+  border: 1.5px solid var(--steel);
+  background: var(--steel);
   color: var(--paper-on-dark);
   cursor: pointer;
   transition: background-color 140ms ease, color 140ms ease;
 }
 
 .btn:hover {
-  background: var(--pine-deep);
+  background: var(--steel-deep);
   color: #fff;
 }
 
 .btn-ghost {
   background: transparent;
-  color: var(--pine);
+  color: var(--steel);
 }
 
 .btn-ghost:hover {
-  background: var(--pine);
+  background: var(--steel);
   color: var(--paper-on-dark);
 }
 
 .band-dark .btn {
-  background: var(--signal-hi);
-  border-color: var(--signal-hi);
-  color: var(--pine-deep);
+  background: var(--accent-hi);
+  border-color: var(--accent-hi);
+  color: var(--steel-deep);
 }
 
 .band-dark .btn:hover {
-  background: #f7c46f;
-  border-color: #f7c46f;
+  background: #83cdf0;
+  border-color: #83cdf0;
   color: var(--ink);
 }
 
@@ -351,8 +352,8 @@ kbd {
 }
 
 .band-dark .btn-ghost:hover {
-  border-color: var(--signal-hi);
-  color: var(--signal-hi);
+  border-color: var(--accent-hi);
+  color: var(--accent-hi);
 }
 
 /* --- Status dot ------------------------------------------------------------ */
@@ -489,14 +490,14 @@ kbd {
 
 .field input:focus-visible,
 .field textarea:focus-visible {
-  outline: 2px solid var(--signal);
+  outline: 2px solid var(--accent);
   outline-offset: 0;
-  border-color: var(--pine);
+  border-color: var(--steel);
 }
 
 .field-error {
   font-size: var(--text-sm);
-  color: var(--signal);
+  color: var(--accent);
   display: none;
 }
 
@@ -506,7 +507,7 @@ kbd {
 
 .field[data-invalid] input,
 .field[data-invalid] textarea {
-  border-color: var(--signal);
+  border-color: var(--accent);
 }
 
 /* --- Console / log styling (signature element + echoes) --------------------- */
@@ -526,7 +527,7 @@ kbd {
 }
 
 .console-text .svc {
-  color: var(--signal-hi);
+  color: var(--accent-hi);
 }
 
 /* --- Motion ------------------------------------------------------------------ */

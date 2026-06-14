@@ -7,20 +7,20 @@ const studies = [
   {
     id: 'cs-01',
     code: 'CS-01',
-    client: 'Industrial distributor, ~60 staff, Southern California',
-    title: 'The 2:14am database failure nobody noticed',
+    client: 'Industrial distributor',
+    title: 'The 2:14am server failure nobody noticed',
     situation:
-      'Their ERP ran on a single database server — the classic setup. It had been "fine for years," which is what every single point of failure says right up until it isn\'t. A previous outage had cost them a full day of order entry and a very uncomfortable call with their largest customer.',
+      'Their order system ran on a single database server — the classic setup. It had been "fine for years," which is what every single point of failure says right up until it isn\'t.',
     built: [
-      'Replaced the lone server with a three-node PostgreSQL cluster managed by Patroni and etcd, spread across two datacenters',
-      'Put HAProxy in front so applications always find the current primary without reconfiguration',
-      'Added monitoring on replication lag and failover events, paging our on-call engineer',
-      'Rehearsed node failure in staging until the runbook was boring',
+      'Replaced the lone server with a clustered setup: if one machine fails, a standby takes over automatically',
+      'Spread the cluster across two locations so even a site problem doesn\'t stop orders',
+      'Added monitoring that pages our on-call engineer the moment anything looks off',
+      'Rehearsed the failure on purpose, repeatedly, until the recovery was boring',
     ],
     result:
-      'Months later, the primary node died at 2:14am — hardware, not hypothetical. Automatic failover completed in 4.2 seconds. No orders lost, no late-night calls, no morning crisis. The client read about it in our incident note over coffee.',
+      'Months later, the main server died at 2:14am — real hardware failure, not a drill. The standby took over in 4.2 seconds. No orders lost, no late-night calls, no morning crisis. The client read about it in our incident note over coffee.',
     metrics: [
-      ['failover time', '4.2 seconds, automatic'],
+      ['recovery time', '4.2 seconds, automatic'],
       ['orders lost', 'zero'],
       ['humans woken up', 'one — ours, to verify'],
     ],
@@ -28,18 +28,60 @@ const studies = [
   {
     id: 'cs-02',
     code: 'CS-02',
-    client: 'Manufacturer, ~100 staff, Orange County',
-    title: 'Odoo 18 → 19, over one weekend, with the order desk open Monday',
+    client: 'Public school district, Orange County',
+    title: 'First day of school, zero IT meltdown',
     situation:
-      'Heavily customized Odoo 18 — custom MRP workflows, EDI with their largest customers, years of accumulated modules. They needed version 19, but the previous integrator quoted a multi-week freeze on changes and could not say what would break. For a plant that enters orders every business day, that answer was the problem.',
+      'A school district\'s worst IT day is always the same one: the first day of school. Thousands of students and staff log in at once, every classroom needs wi-fi, and any system that limped through summer fails at 8:05am in front of everyone. There are no do-overs on a start date.',
     built: [
-      'Ported and tested every custom module against Odoo 19 in a staging copy of production',
-      'Ran two timed full-dress rehearsals, fixing every issue found, with key users validating real workflows',
-      'Scheduled the production migration for a weekend: freeze Friday evening, migrate Saturday, client acceptance Sunday',
-      'Kept a rollback path armed through the following week',
+      'A summer readiness program: every classroom device refreshed, tested, and ready before staff returned',
+      'Wireless coverage reviewed and reinforced at the campuses that struggled the year before',
+      'Monitoring on the systems that matter at 8am — sign-ins, wi-fi, classroom tools — watched live during opening week',
+      'A surge plan for our help desk so the first-week flood of tickets got answered in minutes, not days',
     ],
     result:
-      'Cutover confirmed Sunday at 4pm, two hours ahead of the go/no-go deadline. Monday at 7am the order desk opened on Odoo 19. No order-entry interruption, no emergency fixes in week one, and the rollback plan was retired unused.',
+      'School opened on schedule with every classroom logging in normally. The first-week ticket queue stayed under control, response times held, and the district\'s staff spent opening week teaching instead of waiting on hold.',
+    metrics: [
+      ['first-day outages', 'zero'],
+      ['opening-week first reply', 'minutes, not days'],
+      ['start date moved', 'never an option'],
+    ],
+  },
+  {
+    id: 'cs-03',
+    code: 'CS-03',
+    client: 'Dental practice, two locations, Orange County',
+    title: 'A dental practice made audit-ready',
+    situation:
+      'The practice ran on its practice-management software, hosted on an aging server in a closet. Backups existed in theory, nobody had ever tested a restore, and the HIPAA security paperwork was a folder of good intentions. Their cyber-insurance renewal questionnaire is what finally forced the question.',
+    built: [
+      'Encrypted, off-site backups with scheduled restore tests — and reports the practice can hand to an auditor',
+      'Multi-factor authentication on email and every administrative login',
+      'Same-day access shutoff procedures for staff departures, documented',
+      'A written security plan mapped to HIPAA requirements, with evidence filed for each control, under a signed business associate agreement',
+    ],
+    result:
+      'The insurance questionnaire went from a fire drill to an afternoon. Then we ran a full recovery drill: simulated server loss, restore from backup, practice back to scheduling patients in 45 minutes. The owner watched it happen — which is the point.',
+    metrics: [
+      ['recovery drill', 'back in 45 minutes'],
+      ['restore tests', 'scheduled, with reports'],
+      ['insurance questionnaire', 'answered with evidence'],
+    ],
+  },
+  {
+    id: 'cs-04',
+    code: 'CS-04',
+    client: 'Manufacturer, ~100 staff, Orange County',
+    title: 'An ERP version upgrade over one weekend',
+    situation:
+      'Their ERP — the system that takes every order — was a heavily tailored Odoo setup, several versions behind. The previous vendor quoted a multi-week freeze on changes and couldn\'t say what would break. For a plant that enters orders every business day, that answer was the problem.',
+    built: [
+      'Rebuilt the upgrade on a copy of their system first, fixing everything that broke where it couldn\'t hurt anyone',
+      'Ran two timed full-dress rehearsals with their key people clicking through real daily workflows',
+      'Scheduled the real cutover for a weekend: freeze Friday evening, upgrade Saturday, their team verifying Sunday',
+      'Kept a back-out plan armed through the following week, just in case',
+    ],
+    result:
+      'Cutover confirmed Sunday at 4pm, two hours ahead of the deadline. Monday at 7am the order desk opened on the new version. No order-entry interruption, no emergency fixes in week one, and the back-out plan was retired unused.',
     metrics: [
       ['order-entry downtime', 'zero business hours'],
       ['rehearsals before cutover', '2 full, timed'],
@@ -47,24 +89,24 @@ const studies = [
     ],
   },
   {
-    id: 'cs-03',
-    code: 'CS-03',
-    client: 'Import/export firm, ~25 staff, Southern California',
-    title: '40 hours a month of inbox triage, deleted from the org chart',
+    id: 'cs-05',
+    code: 'CS-05',
+    client: 'Commercial property management firm, Southern California',
+    title: '40 hours a month of paperwork, deleted from the org chart',
     situation:
-      'Vendor invoices, shipping documents, and customer requests all arrived in shared inboxes. Two employees spent a combined ~40 hours per month opening attachments, retyping data into the ERP, and forwarding mail to whoever seemed right. Documents went missing; data entry lagged shipments by days.',
+      'Vendor invoices, maintenance requests, and tenant emails all arrived in shared inboxes. Two employees spent a combined ~40 hours per month opening attachments, retyping numbers into the accounting system, and forwarding mail to whoever seemed right. Documents went missing; data entry lagged reality by days.',
     built: [
-      'Self-hosted n8n on their infrastructure, watching the shared inboxes',
-      'AI-assisted parsing of invoices and shipping documents, validated against purchase orders in Odoo',
-      'Automatic creation of draft bills, shipment updates, and tasks — with low-confidence items flagged for human review instead of guessed',
-      'A measured baseline first, so the result would be a number, not an impression',
+      'An automated pipeline that watches the shared inboxes and reads each document as it arrives',
+      'Invoices matched to the right property and vendor, entered as drafts a person approves',
+      'Maintenance requests turned into work orders in the right queue, with due dates',
+      'Anything the software isn\'t confident about flagged for human review — not guessed',
     ],
     result:
-      'Roughly 40 hours per month of manual triage eliminated. ERP data now lags reality by hours instead of days, and the two employees moved to work that needs judgment. The review queue catches the genuinely ambiguous documents — about one in twenty.',
+      'Roughly 40 hours a month of manual entry eliminated. The books now lag reality by hours instead of days, and the two employees moved to work that needs judgment. About one document in twenty still gets human eyes — exactly the ones that should.',
     metrics: [
-      ['manual triage removed', '~40 hours/month'],
+      ['manual entry removed', '~40 hours/month'],
       ['data-entry lag', 'days → hours'],
-      ['documents needing human review', '~5%'],
+      ['documents needing review', '~5%'],
     ],
   },
 ];
@@ -72,13 +114,13 @@ const studies = [
 
 <BaseLayout
   title="Case studies — measured results from real engagements | NetFX Tech"
-  description="Three engagements, written like incident reports: a 4.2-second automatic database failover, an Odoo 18→19 migration with zero order-entry downtime, and 40 hours/month of email triage automated away."
+  description="Five engagements, written like incident reports: a 4.2-second automatic server recovery, a smooth first day of school, a HIPAA-ready dental practice, a weekend ERP upgrade, and 40 hours/month of paperwork automated away."
 >
   <PageIntro
     code="04"
     label="results"
     title="Written like incident reports, because that's what we trust"
-    lede="Client names are withheld — our clients' infrastructure details are nobody else's business — but every number here is real and we'll discuss any of these engagements in detail on a call."
+    lede="Client names are withheld — our clients' systems are nobody else's business — but every number here is real and we'll discuss any of these engagements in detail on a call."
   />
 
   <section class="section">
@@ -129,7 +171,7 @@ const studies = [
 
   <CtaBand
     title="Want the unredacted version?"
-    body="On a call we can walk through any of these engagements in as much technical depth as you like — architecture, timelines, what went wrong along the way, and what it cost."
+    body="On a call we can walk through any of these engagements in as much detail as you like — what we found, what it took, what went wrong along the way, and what it cost."
   />
 </BaseLayout>
 
@@ -164,7 +206,7 @@ const studies = [
   .study-label {
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--signal);
+    color: var(--accent);
     margin-block-end: var(--s-3);
     font-size: var(--text-xs);
     font-weight: 600;
@@ -189,7 +231,7 @@ const studies = [
   }
 
   .study-block li::marker {
-    color: var(--signal);
+    color: var(--accent);
   }
 
   .study-metrics {
@@ -207,7 +249,7 @@ const studies = [
 
   .metric dd {
     margin: 0;
-    color: var(--pine);
+    color: var(--steel);
     font-weight: 600;
   }
 

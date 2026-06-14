@@ -3,13 +3,13 @@
 export const SITE = {
   name: 'NetFX Tech',
   legalName: 'NetFX Tech, LLC',
-  tagline: 'The MSP that runs your ERP and infrastructure like a product, not a ticket queue.',
+  tagline: 'The help desk that answers in minutes, backed by engineers who make sure you rarely need it.',
   email: 'support@netfxtech.com',
   phone: '(949) 413-6641',
   phoneHref: 'tel:+19494136641',
   city: 'Irvine',
   region: 'CA',
-  responseCommitment: 'We reply within one business hour, 7am–6pm Pacific.',
+  responseCommitment: 'A person replies within 15 minutes during business hours, 7am–6pm Pacific.',
 } as const;
 
 // Where the contact form POSTs (JSON body: { name, company, message, email }).
@@ -24,4 +24,6 @@ export const NAV = [
   { label: 'Results', href: '/case-studies/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
+  // { label: 'Client Login', href: 'https://app.netfxtech.com/', external: true },
+  { label: 'Client Login', href: 'https://netfxtech.com/odoo', external: true },
 ] as const;

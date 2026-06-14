@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../lib/site';
+
+const coverage = [
+  {
+    name: 'Day-to-day support',
+    items: [
+      'Unlimited support requests for covered users — calls, email, or portal',
+      'Password resets, software issues, printers, email, "it\'s just slow today"',
+      'On-site visits across Orange County when hands are needed',
+      'After-hours emergency line for things that can\'t wait until morning',
+    ],
+  },
+  {
+    name: 'People & equipment lifecycle',
+    items: [
+      'New-hire setup: account, device, email, and access ready on day one',
+      'Departures: access closed out the same day, documented',
+      'Hardware purchasing at cost — laptops, desktops, printers, phones',
+      'Asset tracking, warranty management, and replacement planning',
+    ],
+  },
+  {
+    name: 'The boring essentials, handled',
+    items: [
+      'Software updates installed overnight, not during your workday',
+      'Email, Microsoft 365 / Google Workspace administration',
+      'Printer and peripheral management (yes, really — we take the printers)',
+      'Vendor wrangling: we sit on hold with your ISP so you don\'t have to',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Help desk & IT support — fast, local, unlimited | NetFX Tech, Irvine CA"
+  description="Unlimited help desk support for Orange County organizations: 15-minute response during business hours, local technicians you know by name, on-site visits, and recurring problems fixed for good by engineers."
+>
+  <PageIntro
+    code="2.1"
+    label="help desk & support"
+    title="Help for your people, from people they know"
+    lede={`When someone on your team is stuck, they call or email and a NetFX technician — in Irvine, by name — picks it up. ${SITE.responseCommitment}`}
+  />
+
+  <section class="section">
+    <div class="container">
+      <SectionHead code="2.1.a" label="response" title="The numbers we hold ourselves to" />
+      <ul class="resp-stats console-text">
+        <li><span class="t">first reply, business hours</span> ≤ 15 minutes</li>
+        <li><span class="t">most tickets resolved</span> same day</li>
+        <li><span class="t">systems down, 24/7</span> engineer engaged ≤ 15 min</li>
+        <li><span class="t">who answers</span> a NetFX employee in Irvine — never an outsourced call center</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band-dark">
+    <div class="container">
+      <SectionHead code="2.1.b" label="scope" title="What support covers" />
+      <div class="coverage-grid">
+        {
+          coverage.map((c) => (
+            <div class="panel coverage">
+              <h3>{c.name}</h3>
+              <ul>
+                {c.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container kill-grid">
+      <div>
+        <SectionHead code="2.1.c" label="the difference" title="We don't just close tickets. We kill them." />
+        <p>
+          Here's what makes our help desk different from the one you have now: it sits ten feet
+          from our systems administrators and software engineers. When the same problem shows up
+          a third time — the printer that drops off every Tuesday, the app that crashes after
+          every update — it stops being a ticket and becomes an engineering task. We fix the
+          cause, write down what we did, and that ticket never comes back. Recurring-issue
+          engineering time is included in the monthly fee, because making your problems disappear
+          is the job.
+        </p>
+      </div>
+      <ol class="kill-steps console-text">
+        <li><span class="t">1st time</span> fixed fast, logged</li>
+        <li><span class="t">2nd time</span> fixed, flagged as recurring</li>
+        <li><span class="t">3rd time</span> escalated to an engineer — root cause removed</li>
+        <li><span class="t">after</span> documented, monitored, gone</li>
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Ask your team what they complain about most."
+    body="Bring the answer to a 20-minute call. We'll tell you how we'd fix it — and what unlimited, local support for your whole team actually costs."
+  />
+</BaseLayout>
+
+<style>
+  .resp-stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--paper-raised);
+    max-width: 720px;
+  }
+
+  .resp-stats li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+    border-bottom: var(--border);
+    max-width: none;
+  }
+
+  .resp-stats li:last-child {
+    border-bottom: none;
+  }
+
+  .resp-stats .t {
+    color: var(--ink-soft);
+    flex: none;
+  }
+
+  .coverage-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-5);
+  }
+
+  .coverage h3 {
+    font-size: var(--text-lg);
+    margin-block-end: var(--s-4);
+  }
+
+  .coverage ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .coverage li {
+    font-size: var(--text-sm);
+    padding-block: var(--s-3);
+    border-bottom: 1px solid #29506d;
+    color: var(--soft-on-dark);
+    max-width: none;
+  }
+
+  .coverage li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .coverage li::before {
+    content: '— ';
+    color: var(--accent-hi);
+  }
+
+  .kill-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--s-7);
+    align-items: start;
+  }
+
+  .kill-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--paper-raised);
+  }
+
+  .kill-steps li {
+    display: flex;
+    gap: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+    border-bottom: var(--border);
+    max-width: none;
+  }
+
+  .kill-steps li:last-child {
+    border-bottom: none;
+  }
+
+  .kill-steps .t {
+    color: var(--accent);
+    flex: none;
+    width: 8ch;
+  }
+
+  @media (max-width: 800px) {
+    .coverage-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .kill-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-5);
+    }
+
+    .resp-stats li {
+      flex-direction: column;
+      gap: var(--s-1);
+    }
+  }
+</style>

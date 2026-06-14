@@ -22,7 +22,7 @@ const localBusiness = {
   '@id': new URL('/', Astro.site).href,
   name: SITE.legalName,
   description:
-    'Managed services provider in Irvine, CA: high-availability infrastructure, Odoo ERP hosting and migrations, and workflow automation for manufacturers and industrial distributors in Orange County and Southern California.',
+    'Managed services provider in Irvine, CA: help desk support, managed IT and cloud, business systems including Odoo ERP, and practical security for schools, medical practices, property managers, and distributors in Orange County and Southern California.',
   url: new URL('/', Astro.site).href,
   email: SITE.email,
   telephone: SITE.phone,
@@ -35,10 +35,11 @@ const localBusiness = {
   areaServed: ['Irvine CA', 'Orange County CA', 'Southern California'],
   knowsAbout: [
     'Managed IT services',
-    'Odoo ERP hosting and migration',
-    'PostgreSQL high availability',
+    'IT help desk support',
+    'Server, network, and cloud management',
+    'ERP and business application support',
     'Workflow automation',
-    'IT security and compliance',
+    'Cybersecurity and HIPAA compliance',
   ],
 };
 ---
@@ -61,7 +62,7 @@ const localBusiness = {
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
 
-    <meta name="theme-color" content="#1e3d38" />
+    <meta name="theme-color" content="#14344c" />
     <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
   </head>
   <body>

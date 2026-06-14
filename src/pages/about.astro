@@ -6,64 +6,67 @@ import CtaBand from '../components/CtaBand.astro';
 
 const principles = [
   {
-    name: 'Small and senior, on purpose',
-    body: 'Every person here can architect a system and then be on call for it. We grow by adding engineers of that caliber or not at all — a helpdesk tier would break the one promise that matters: you talk to the person who built it.',
+    name: 'Small enough to know, deep enough to fix',
+    body: 'Seven people, no tiers, no scripts. The person who answers your call can either fix the problem or walk ten feet to the person who built the system. When we grow, it\'s by hiring people of that caliber — not by adding layers between you and them.',
   },
   {
-    name: 'Automate, then charge less for it',
-    body: 'We engineer ourselves out of repetitive work. When a task is automated away, it leaves the scope document — that keeps our incentives pointed at your outcomes instead of your ticket count.',
+    name: 'Fix causes, not tickets',
+    body: 'A ticket closed three times is an engineering problem wearing a costume. Recurring issues get root-cause time from our sysadmins and engineers, included in the fee — because making problems disappear is the job, not handling them forever.',
   },
   {
     name: 'Boring is the deliverable',
-    body: 'Good infrastructure is uneventful. We rehearse failures before they happen so the real ones read like log lines. The product we sell is the quiet 2am.',
+    body: 'Good IT is uneventful. We rehearse failures before they happen so the real ones read like log lines. The product we sell is the quiet 2am and the uneventful first day of school.',
   },
   {
     name: 'Write everything down',
-    body: 'Architecture, runbooks, decisions, and monthly reports — in plain language, in your hands. Documentation is also our exit guarantee: if you can leave easily, we have to stay good.',
+    body: 'Your systems, our changes, monthly reports — documented in plain language, in your hands. Documentation is also our exit guarantee: if you can leave easily, we have to stay good.',
   },
 ];
 ---
 
 <BaseLayout
-  title="About — a small senior engineering team in Irvine, CA | NetFX Tech"
-  description="NetFX Tech is a small, senior managed services team in Irvine, California, serving Orange County manufacturers and industrial distributors. No ticket tiers, no offshore queues — the engineer who built your system answers the phone."
+  title="About — a seven-person managed IT team in Irvine, CA | NetFX Tech"
+  description="NetFX Tech is a seven-person managed IT team in Irvine, California — help desk specialists, systems administrators, and software engineers serving Orange County schools, medical practices, property managers, and distributors."
 >
   <PageIntro
     code="05"
     label="about"
-    title="A small engineering team that decided MSPs were doing it backwards"
-    lede="NetFX Tech, LLC is based in Irvine, California. We started this company because we kept watching the same movie: businesses paying monthly fees for ticket queues, while their actual infrastructure — the database, the backups, the ERP — quietly rotted."
+    title="Seven people in Irvine who think IT providers got built backwards"
+    lede="Most providers are one of two things: a call center with no engineers behind it, or consultants who won't pick up the phone for a printer. NetFX Tech, LLC was built to be both halves of the job, on purpose."
   />
 
   <section class="section">
     <div class="container story-grid">
       <div class="flow">
         <p>
-          The standard MSP model is built around tickets: route the call to the cheapest person
-          who might solve it, close it fast, bill the contract. It works fine for password resets.
-          It fails completely for the systems a manufacturing or distribution business actually
-          runs on — the ERP that takes every order, the database under it, the integrations
-          holding it together. Those are products, and products need engineers who own them.
+          The standard model in this industry splits the work in two. The help desk companies
+          take your calls but can only reset and reboot — the moment something is genuinely
+          broken, it gets "escalated" into a queue that leads nowhere. The consultancies have the
+          engineers, but try getting one on the phone when the front office printer dies during
+          patient check-in.
         </p>
         <p>
-          So that's the company we built. A small senior team in Orange County that runs
-          business-critical infrastructure — clustered databases, Odoo ERP, automation pipelines —
-          for companies within driving distance, with the discipline of a software product team:
-          version control, staging environments, rehearsed changes, measured results.
+          So we built a team that holds both ends: three help desk specialists who answer in
+          minutes and know your office by name, two systems administrators who keep servers,
+          networks, and backups boring, and two software engineers who fix root causes, build
+          automations, and run the business systems everything else depends on. The hand-off
+          between "answering the call" and "engineering the fix" happens inside one small room
+          in Irvine — not between two companies pointing at each other.
         </p>
         <p>
-          We are deliberately not for everyone. If you want the cheapest possible seat-count
-          contract, we'll lose that bid every time. If your operations stop when your ERP does,
-          we're the call to make.
+          That mix is why our clients range from a public school district to dental practices, a
+          commercial property management firm, and industrial distributors. Different worlds,
+          same need: people problems answered fast, and systems problems made to never come back.
         </p>
       </div>
       <ul class="fact-list console-text">
         <li><span class="t">legal entity</span> NetFX Tech, LLC</li>
         <li><span class="t">based</span> Irvine, California</li>
         <li><span class="t">serving</span> Orange County &amp; SoCal</li>
-        <li><span class="t">team</span> small, senior, no tiers</li>
-        <li><span class="t">verticals</span> manufacturing, distribution, import/export</li>
-        <li><span class="t">stack</span> PostgreSQL · Odoo · Docker · n8n</li>
+        <li><span class="t">help desk</span> 3 specialists, local</li>
+        <li><span class="t">systems</span> 2 administrators</li>
+        <li><span class="t">engineering</span> 2 software engineers</li>
+        <li><span class="t">clients</span> schools · healthcare · property · distribution</li>
       </ul>
     </div>
   </section>
@@ -85,8 +88,8 @@ const principles = [
   </section>
 
   <CtaBand
-    title="Meet the engineer you'd actually be working with."
-    body="The person on the review call is the person who would run your systems. Ask anything — including the questions on our How We Work page that other MSPs dodge."
+    title="Meet the people you'd actually be working with."
+    body="The folks on the review call are the ones who would answer your tickets and run your systems. Ask anything — including the questions on our How We Work page that other providers dodge."
   />
 </BaseLayout>
 

@@ -3,9 +3,9 @@ import type { APIRoute } from 'astro';
 const pages = [
   '/',
   '/services/',
-  '/services/odoo-erp/',
-  '/services/managed-infrastructure/',
-  '/services/automation-ai/',
+  '/services/helpdesk-support/',
+  '/services/managed-it/',
+  '/services/business-systems/',
   '/services/security-compliance/',
   '/how-we-work/',
   '/case-studies/',

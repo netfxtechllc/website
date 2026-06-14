@@ -5,13 +5,13 @@ import { FORM_ENDPOINT, SITE } from '../lib/site';
 ---
 
 <BaseLayout
-  title="Contact — book a 20-minute infrastructure review | NetFX Tech, Irvine CA"
-  description="Reach NetFX Tech directly: email, phone, or a three-field form. We reply within one business hour, 7am–6pm Pacific. Irvine, serving Orange County and Southern California."
+  title="Contact — book a 20-minute IT review | NetFX Tech, Irvine CA"
+  description="Reach NetFX Tech directly: email, phone, or a short form. A person replies within 15 minutes during business hours, 7am–6pm Pacific. Irvine, serving Orange County and Southern California."
 >
   <PageIntro
     code="06"
     label="contact"
-    title="Talk to an engineer, not a sales funnel"
+    title="Talk to a person, not a sales funnel"
     lede={`Three ways in, all of them reaching the same small team. ${SITE.responseCommitment}`}
   />
 
@@ -22,7 +22,7 @@ import { FORM_ENDPOINT, SITE } from '../lib/site';
           <li class="panel">
             <p class="kicker">email</p>
             <a class="direct-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            <p class="direct-note">Goes to the engineers' shared inbox — no autoresponder maze.</p>
+            <p class="direct-note">Goes to the whole team's inbox — no autoresponder maze.</p>
           </li>
           <li class="panel">
             <p class="kicker">phone</p>
@@ -32,7 +32,7 @@ import { FORM_ENDPOINT, SITE } from '../lib/site';
           <li class="panel">
             <p class="kicker">existing clients</p>
             <p class="direct-link">Use your direct line</p>
-            <p class="direct-note">You have your lead engineer's number and the monitored emergency address — those page us 24/7.</p>
+            <p class="direct-note">You have your team's direct numbers and the monitored emergency address — those page us 24/7.</p>
           </li>
         </ul>
       </div>
@@ -68,15 +68,16 @@ import { FORM_ENDPOINT, SITE } from '../lib/site';
             <label for="cf-message">What's breaking (or what should work better)?</label>
             <textarea id="cf-message" name="message" rows="5" required></textarea>
             <p class="field-error" id="cf-message-error">
-              Give us at least a sentence — "Odoo is slow every morning" is plenty to start with.
+              Give us at least a sentence — "everything is slow every morning" is plenty to start with.
             </p>
           </div>
 
-          <button class="btn" type="submit" id="cf-submit">Send — we reply within one business hour</button>
+          <button class="btn" type="submit" id="cf-submit">Send — a person replies in minutes</button>
 
           <p class="form-status" id="cf-success" hidden>
-            <strong>Got it.</strong> Your message is in the engineers' queue — expect a reply from
-            a real person within one business hour (7am–6pm Pacific). If it's urgent, call
+            <strong>Got it.</strong> Your message is in the team's queue — expect a reply from a
+            real person within 15 minutes during business hours (7am–6pm Pacific). If it's
+            urgent, call
             <a href={SITE.phoneHref}>{SITE.phone}</a>.
           </p>
           <p class="form-status form-status-error" id="cf-failure" hidden>
@@ -111,14 +112,14 @@ import { FORM_ENDPOINT, SITE } from '../lib/site';
     font-family: var(--font-display);
     font-weight: 650;
     font-size: var(--text-lg);
-    color: var(--pine);
+    color: var(--steel);
     text-decoration: none;
     display: inline-block;
     margin-block: var(--s-2);
   }
 
   a.direct-link:hover {
-    color: var(--signal);
+    color: var(--accent);
   }
 
   .direct-note {
@@ -157,7 +158,7 @@ import { FORM_ENDPOINT, SITE } from '../lib/site';
   }
 
   .form-status-error {
-    border-left-color: var(--signal);
+    border-left-color: var(--accent);
   }
 
   @media (max-width: 800px) {
@@ -218,7 +219,7 @@ import { FORM_ENDPOINT, SITE } from '../lib/site';
         failure.hidden = false;
       } finally {
         submit.disabled = false;
-        submit.textContent = 'Send — we reply within one business hour';
+        submit.textContent = 'Send — a person replies in minutes';
       }
     });
   }

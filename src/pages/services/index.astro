@@ -6,42 +6,41 @@ import CtaBand from '../../components/CtaBand.astro';
 const services = [
   {
     n: '2.1',
-    title: 'Odoo ERP — hosting, customization & migrations',
-    href: '/services/odoo-erp/',
-    spearhead: true,
+    title: 'Help desk & IT support',
+    href: '/services/helpdesk-support/',
     blurb:
-      'The system your orders, inventory, and invoices live in — hosted on infrastructure we run, customized with versioned code, and upgraded without stopping your business. This is our spearhead offering.',
+      'Unlimited support for your whole team, answered in minutes by technicians in Irvine you\'ll know by name. On-site when hands are needed, and recurring problems get escalated to engineers and fixed for good.',
     points: [
-      'Self-hosted Odoo on HA PostgreSQL — no shared SaaS hosting',
-      'Python/XML customization, code-reviewed and CI-tested',
-      'Production version migrations rehearsed before the real cutover',
-      'Performance tuning for order-entry and MRP workloads',
+      'First reply within 15 minutes during business hours',
+      'On-site visits across Orange County',
+      'New-hire setup, departures, hardware purchasing at cost',
+      'Recurring issues escalate to engineers — and stop recurring',
     ],
   },
   {
     n: '2.2',
-    title: 'Managed infrastructure & cloud',
-    href: '/services/managed-infrastructure/',
+    title: 'Managed IT & cloud',
+    href: '/services/managed-it/',
     blurb:
-      'The platform under everything else: clustered databases, automated SSL and reverse proxies, private networking, monitoring, and backups that get restore-tested, not just taken.',
+      'Servers, networks, wi-fi, and cloud kept healthy and current — monitored around the clock by engineers who get paged before your staff notices anything. Backups that are actually restore-tested.',
     points: [
-      'PostgreSQL HA clusters (Patroni/etcd) with automatic failover',
-      'HAProxy/Nginx reverse proxies, SSL renewal fully automated',
-      'Tailscale private networks between sites, staff, and servers',
-      'Elastic + Kibana observability with alerting we respond to',
+      '24/7 monitoring with a NetFX engineer on call',
+      'Critical systems built to recover themselves automatically',
+      'Nightly backups with scheduled restore tests and reports',
+      'Vendor management: one number to call — ours',
     ],
   },
   {
     n: '2.3',
-    title: 'Automation & AI workflows',
-    href: '/services/automation-ai/',
+    title: 'Business systems & automation',
+    href: '/services/business-systems/',
     blurb:
-      'The repetitive work between your inbox and your ERP, engineered away: document parsing, email triage, CRM enrichment, and integrations between the systems you already own.',
+      'The software your business lives in — ERP, practice management, property management, student systems — hosted, supported, and upgraded without drama. Plus automation that erases hours of repetitive office work.',
     points: [
-      'n8n workflow automation, self-hosted on your infrastructure',
-      'Email → task and document → ERP record pipelines',
-      'AI-assisted parsing with human review on low-confidence items',
-      'API integrations: ERP ↔ e-commerce ↔ shipping ↔ accounting',
+      'Deep ERP expertise (Odoo), hosted on infrastructure we run',
+      'Version upgrades rehearsed in advance, done over a weekend',
+      'Integrations between the systems you already own',
+      'Document and email automation with human review built in',
     ],
   },
   {
@@ -49,35 +48,35 @@ const services = [
     title: 'Security & compliance',
     href: '/services/security-compliance/',
     blurb:
-      'Not a product we resell — a discipline applied to everything above: scanning in the pipeline, patching on a schedule, and access that is granted narrowly and logged.',
+      'Practical, documented security: updates on schedule, MFA everywhere it counts, ransomware-resistant backups, and staff training — with the paperwork to satisfy HIPAA, school data rules, and your cyber insurer.',
     points: [
-      'GitLab CI/CD with automated security scanning on every change',
-      'Scheduled OS and application patching with change notes',
-      'SSH key-based access, MFA, least-privilege reviews',
-      'Hardening baselines for every server we deploy',
+      'Security updates on a published schedule',
+      'Access closed out the same day someone leaves',
+      'Phishing training with coaching, not shaming',
+      'Evidence on file for audits and insurance questionnaires',
     ],
   },
 ];
 ---
 
 <BaseLayout
-  title="Services — Odoo ERP, managed infrastructure, automation & security | NetFX Tech"
-  description="Four disciplines, done with depth: Odoo ERP hosting and migrations, HA infrastructure (Patroni PostgreSQL, Tailscale, Elastic), n8n automation, and security — for Orange County manufacturers and distributors."
+  title="Services — help desk, managed IT, business systems, security | NetFX Tech"
+  description="Four disciplines, done with depth: unlimited local help desk support, managed IT and cloud, business systems and automation (including Odoo ERP), and practical security — for Orange County organizations."
 >
   <PageIntro
     code="02"
     label="services"
     title="Four disciplines, done with depth"
-    lede="We don't sell a forty-item service menu. We run four things well, for companies in Orange County and Southern California whose operations stop when the ERP does. Each page below states exactly what's in scope."
+    lede="We don't sell a forty-item service menu. We do four things well, for Orange County organizations that can't afford a bad IT day. Each page below states exactly what's in scope."
   />
 
   <section class="section">
     <div class="container service-list">
       {
         services.map((s) => (
-          <article class={`panel service-row${s.spearhead ? ' spearhead' : ''}`}>
+          <article class="panel service-row">
             <div class="service-meta">
-              <p class="kicker">{s.n}{s.spearhead ? ' / spearhead' : ''}</p>
+              <p class="kicker">{s.n}</p>
               <h2>
                 <a href={s.href}>{s.title}</a>
               </h2>
@@ -99,7 +98,7 @@ const services = [
 
   <CtaBand
     title="Not sure which of the four you need first?"
-    body="That's what the review call is for. We look at what you're running today and tell you where the real risk is — usually it's backups or the database, not whatever the last vendor quoted you."
+    body="That's what the review call is for. We look at what you're running today and tell you where the real risk is — usually it's backups or a lone server, not whatever the last vendor quoted you."
   />
 </BaseLayout>
 
@@ -116,10 +115,6 @@ const services = [
     gap: var(--s-7);
   }
 
-  .spearhead {
-    border-color: var(--pine);
-  }
-
   .service-meta h2 {
     margin-block: var(--s-2) var(--s-4);
     font-size: var(--text-xl);
@@ -131,7 +126,7 @@ const services = [
   }
 
   .service-meta h2 a:hover {
-    color: var(--signal);
+    color: var(--accent);
   }
 
   .service-blurb {
@@ -157,7 +152,7 @@ const services = [
 
   .service-points li::before {
     content: '— ';
-    color: var(--signal);
+    color: var(--accent);
   }
 
   @media (max-width: 800px) {

@@ -10,28 +10,30 @@ const onboarding = [
   {
     t: 'week 1',
     name: 'Audit & document',
-    desc: 'We inventory everything: servers, services, accounts, backups, certificates, the undocumented cron job everyone is afraid of. You get the document whether or not you proceed — it is yours.',
+    desc: 'We inventory everything: every computer, server, account, backup, and the mystery box in the closet nobody will unplug. You get the document whether or not you proceed — it is yours.',
   },
   {
     t: 'week 2',
     name: 'Stabilize',
-    desc: 'Backups verified with a real restore. Monitoring deployed. Shared passwords replaced with keyed access. The worst single point of failure gets a mitigation plan with a date.',
+    desc: 'Backups verified with a real restore. Monitoring deployed. Shared passwords eliminated. The worst single point of failure gets a fix plan with a date on it.',
   },
   {
     t: 'week 3+',
     name: 'Steady state',
-    desc: 'The monthly engagement begins: we run, patch, monitor, and improve. You see what we did in a monthly plain-language report, not a portal full of closed tickets.',
+    desc: 'The monthly engagement begins: your team calls us for anything, we maintain and improve everything. You see what we did in a monthly plain-language report, not a portal full of closed tickets.',
   },
 ];
 
 const included = [
-  ['Monitoring & on-call response', 'Included', '24/7 alerting; an engineer responds, not an answering service'],
-  ['Patching & maintenance windows', 'Included', 'Published schedule, change notes after every window'],
+  ['Unlimited help desk for covered users', 'Included', 'Calls, email, portal — and on-site visits when hands are needed'],
+  ['Monitoring & on-call response', 'Included', '24/7 alerting; a NetFX engineer responds, not an answering service'],
+  ['Updates & maintenance windows', 'Included', 'Published schedule, done outside your working hours'],
   ['Backups & scheduled restore tests', 'Included', 'Restore-test reports filed where you can read them'],
   ['Incidents on systems we manage', 'Included', 'If it breaks on our watch, fixing it is not billable'],
-  ['Routine requests (accounts, access, DNS…)', 'Included', 'Same-day for anything under 30 minutes'],
+  ['Recurring-problem engineering', 'Included', 'Anything that happens three times gets its root cause removed'],
+  ['New-hire setup & departures', 'Included', 'Day-one ready; same-day access shutoff when someone leaves'],
   ['Quarterly review & roadmap', 'Included', 'In writing, in plain language, with costs attached'],
-  ['New projects (migrations, custom modules, new automations)', 'Quoted', 'Fixed scope and price agreed before work starts'],
+  ['New projects (migrations, system rollouts, new automations)', 'Quoted', 'Fixed scope and price agreed before work starts'],
   ['Hardware & software licenses', 'At cost', 'Passed through with the invoice visible — no markup games'],
 ];
 
@@ -46,23 +48,23 @@ const faq = [
   },
   {
     q: 'What are your actual response times?',
-    a: `${SITE.responseCommitment} For a down production system, an engineer is working the problem within 15 minutes, around the clock — and for most infrastructure failures, automated recovery has already acted before the page goes out.`,
+    a: `${SITE.responseCommitment} If a system your business depends on goes down, an engineer is actively working the problem within 15 minutes, around the clock — and the critical systems we build usually recover themselves before anyone has to call.`,
   },
   {
     q: 'What happens at 2am when something breaks?',
-    a: 'Monitoring pages the on-call engineer — one of us, not a call center. For clustered systems, failover has usually already happened automatically; the engineer verifies, investigates the root cause, and you read about it in the morning instead of living it overnight.',
+    a: 'Our monitoring pages the on-call engineer — one of us, not a call center. For the critical systems we manage, recovery has usually already happened automatically; the engineer verifies, finds the root cause, and you read about it in the morning instead of living it overnight.',
   },
   {
     q: 'Do you outsource or subcontract the work?',
-    a: 'No. The engineers you meet during onboarding are the people with access to your systems, in California. We stay deliberately small and senior; when we grow, it is by hiring engineers, not by routing your tickets offshore.',
+    a: 'No. NetFX is seven people in Irvine — three help desk specialists, two systems administrators, and two software engineers — and they are the only people with access to your systems. When we grow, it is by hiring, not by routing your calls offshore.',
   },
   {
     q: 'What happens if we decide to leave?',
-    a: 'You keep everything: documentation, credentials, code repositories, and exportable backups. We hand over to your new provider on a call, and access is transferred — not held hostage. An MSP that makes leaving painful is telling you how it plans to keep you.',
+    a: 'You keep everything: documentation, passwords, account ownership, and exportable backups. We hand over to your new provider on a call, and access is transferred — not held hostage. A provider that makes leaving painful is telling you how it plans to keep you.',
   },
   {
     q: 'How does pricing work?',
-    a: 'A flat monthly fee scoped to your environment (servers, users, systems under management), agreed in writing. It changes when the scope changes — in either direction. When an automation removes recurring work, the scope document is updated; that is the deal.',
+    a: 'A flat monthly fee scoped to your organization — how many people, locations, and systems we cover — agreed in writing. It changes when the scope changes, in either direction. When we automate away recurring work, the scope document is updated; that is the deal.',
   },
 ];
 ---
@@ -131,17 +133,17 @@ const faq = [
       <div>
         <SectionHead code="3.c" label="response" title="What 'responsive' means in numbers" />
         <p>
-          {SITE.responseCommitment} A production-down incident has an engineer actively working it
-          within 15 minutes, 24/7. And because the systems we run are built to recover themselves —
-          clustered databases, monitored services, automated failover — most 2am problems are
-          resolved by the architecture before they become anyone's emergency.
+          {SITE.responseCommitment} If a system your business depends on goes down, an engineer is
+          actively working it within 15 minutes, day or night. And because the critical systems we
+          manage are built to recover themselves, most 2am problems are over before they become
+          anyone's emergency.
         </p>
       </div>
       <ul class="resp-stats console-text">
-        <li><span class="t">business hours reply</span> ≤ 1 hour</li>
-        <li><span class="t">production down, 24/7</span> engineer engaged ≤ 15 min</li>
-        <li><span class="t">routine requests</span> same day if &lt; 30 min</li>
-        <li><span class="t">who answers</span> the engineer, by name</li>
+        <li><span class="t">help desk first reply</span> ≤ 15 min, business hours</li>
+        <li><span class="t">most tickets resolved</span> same day</li>
+        <li><span class="t">systems down, 24/7</span> engineer engaged ≤ 15 min</li>
+        <li><span class="t">who answers</span> a NetFX employee in Irvine</li>
       </ul>
     </div>
   </section>
@@ -184,7 +186,7 @@ const faq = [
     font-size: var(--text-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--signal);
+    color: var(--accent);
     white-space: nowrap;
   }
 

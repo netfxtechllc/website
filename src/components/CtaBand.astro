@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = 'Find out what your infrastructure looks like to an engineer.',
-  body = 'A 20-minute call. We look at your ERP, your backups, and your single points of failure, and tell you plainly what we see — whether or not you hire us.',
+  title = 'Find out what your IT actually looks like under the hood.',
+  body = 'A 20-minute call. We look at your backups, your security basics, and your biggest single point of failure, and tell you plainly what we see — whether or not you hire us.',
 } = Astro.props;
 ---
 
@@ -20,7 +20,7 @@ const {
       <p class="cta-body">{body}</p>
     </div>
     <div class="cta-actions">
-      <a class="btn" href="/contact/">Book a 20-minute infrastructure review</a>
+      <a class="btn" href="/contact/">Book a 20-minute IT review</a>
       <p class="console-text cta-direct">
         <span class="t">or direct:</span>
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a>

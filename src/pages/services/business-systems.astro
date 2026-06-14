@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const pairs = [
+  {
+    name: 'Invoice and paperwork entry',
+    before:
+      'Someone opens every vendor email, downloads the PDF, and retypes the numbers into your accounting or ERP system. Twenty minutes per invoice, typos included free.',
+    after:
+      'Documents are read automatically the moment they arrive, matched to the right purchase order or property, and entered as drafts a person approves. The unclear ones get flagged for review — not guessed.',
+    metric: 'at one client: ~14 invoices a day entered with zero retyping',
+  },
+  {
+    name: 'Shared inbox triage',
+    before:
+      'Requests, orders, and complaints all land in one inbox. Someone spends the first two hours of every day forwarding, labeling, and apologizing for the ones that slipped.',
+    after:
+      'Incoming mail is sorted, matched to the right customer or tenant, and turned into a task with a due date in the right person\'s queue. The inbox becomes a record, not a job.',
+    metric: 'at one client: 40 hours a month of triage eliminated',
+  },
+];
+
+const upgrade = [
+  { t: 'weeks before', step: 'We rehearse the entire upgrade on a copy of your system — twice — with your key people clicking through their real daily work.' },
+  { t: 'friday night', step: 'Freeze. The real upgrade starts after your last transaction of the week.' },
+  { t: 'the weekend', step: 'We migrate, then verify your numbers match: financials, inventory, open orders.' },
+  { t: 'monday 7am', step: 'Your team logs into the upgraded system and gets to work. A back-out plan stays ready for a week — so far, never used.' },
+];
+---
+
+<BaseLayout
+  title="Business systems & automation — ERP, line-of-business apps, workflow automation | NetFX Tech"
+  description="NetFX Tech runs and improves the software your business lives in: ERP hosting and upgrades (deep Odoo expertise), support for your line-of-business applications, and automation that eliminates repetitive office work."
+>
+  <PageIntro
+    code="2.3"
+    label="business systems & automation"
+    title="The software your business lives in, running properly"
+    lede="Every organization has one system it can't work without — an ERP, a practice management platform, a student information system, a property management suite. We keep that system fast, current, and backed up, and we automate the busywork around it."
+  />
+
+  <section class="section">
+    <div class="container">
+      <SectionHead code="2.3.a" label="your core system" title="We treat your core system like the business asset it is" />
+      <div class="core-grid">
+        <div class="flow">
+          <p>
+            Whether it's the ERP taking every order, the practice software running your schedule,
+            or the platform tracking every work order — when that system is slow, everyone's day
+            is slow, and when it's down, the business is down. We host these systems on
+            infrastructure we manage, monitor them like they matter, and handle the upgrades
+            everyone else postpones out of fear.
+          </p>
+          <p>
+            Our deepest specialty is <strong>Odoo ERP</strong> — we host it, tailor it to how
+            your operation actually works, and carry clients through version upgrades. But the
+            discipline applies to whatever you run: if it's critical to you, it gets staging
+            environments, tested changes, and real backups.
+          </p>
+        </div>
+        <ul class="core-list">
+          <li>Hosting on infrastructure we run — fast, monitored, backed up nightly</li>
+          <li>Tailoring the system to your workflow, with every change tested before it goes live</li>
+          <li>Version upgrades rehearsed in advance and done over a weekend</li>
+          <li>Integrations: your core system talking to accounting, e-commerce, shipping, and email</li>
+          <li>Reports your managers actually use, built from your real data</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark">
+    <div class="container">
+      <SectionHead code="2.3.b" label="upgrades" title="A system upgrade should be a non-event" />
+      <p class="up-lede">
+        The reason most companies run ancient software is that the last upgrade was traumatic.
+        Ours follow a fixed pattern — rehearse until boring, cut over on a weekend, keep the
+        back-out plan ready:
+      </p>
+      <ol class="timeline">
+        {
+          upgrade.map((row) => (
+            <li class="timeline-row">
+              <span class="timeline-t console-text">{row.t}</span>
+              <span class="timeline-step">{row.step}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="up-note console-text">
+        on record: a full ERP version upgrade with zero business-hours downtime. <a href="/case-studies/#cs-04">read the report</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead code="2.3.c" label="automation" title="The busywork around the system, engineered away" />
+      <div class="pair-list">
+        {
+          pairs.map((p) => (
+            <article class="panel pair">
+              <h3 class="pair-name">{p.name}</h3>
+              <div class="pair-cols">
+                <div class="pair-col">
+                  <p class="pair-label console-text before-label">before</p>
+                  <p>{p.before}</p>
+                </div>
+                <div class="pair-col">
+                  <p class="pair-label console-text after-label">after</p>
+                  <p>{p.after}</p>
+                </div>
+              </div>
+              <p class="pair-metric console-text">{p.metric}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="auto-rules">
+        Two ground rules: automations run on systems we manage for you — your data doesn't get
+        shipped to some third-party cloud — and anything the software isn't sure about goes to a
+        person instead of being guessed. We measure the hours before and after, so the result is
+        a number, not a feeling.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Bring us your most annoying recurring task."
+    body="On the review call, describe the chore your team complains about most. We'll tell you on the spot whether it can be automated, what that looks like, and what it costs."
+  />
+</BaseLayout>
+
+<style>
+  .core-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--s-7);
+    align-items: start;
+  }
+
+  .core-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--border);
+  }
+
+  .core-list li {
+    font-size: var(--text-sm);
+    padding-block: var(--s-3);
+    border-bottom: var(--border);
+    max-width: none;
+  }
+
+  .core-list li::before {
+    content: '— ';
+    color: var(--accent);
+  }
+
+  .up-lede {
+    color: var(--soft-on-dark);
+    margin-block-end: var(--s-6);
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #29506d;
+    border-radius: var(--radius);
+    background: var(--steel-deep);
+  }
+
+  .timeline-row {
+    display: flex;
+    gap: var(--s-5);
+    padding: var(--s-4) var(--s-5);
+    border-bottom: 1px solid #29506d;
+    max-width: none;
+  }
+
+  .timeline-row:last-child {
+    border-bottom: none;
+  }
+
+  .timeline-t {
+    color: var(--accent-hi);
+    flex: none;
+    width: 13ch;
+  }
+
+  .timeline-step {
+    color: var(--paper-on-dark);
+    font-size: var(--text-sm);
+    max-width: 70ch;
+  }
+
+  .up-note {
+    margin-block-start: var(--s-4);
+    color: var(--soft-on-dark);
+  }
+
+  .pair-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-6);
+  }
+
+  .pair-name {
+    margin-block-end: var(--s-4);
+  }
+
+  .pair-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-6);
+  }
+
+  .pair-label {
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-block-end: var(--s-2);
+  }
+
+  .before-label {
+    color: var(--ink-soft);
+  }
+
+  .after-label {
+    color: var(--status-ok-text);
+  }
+
+  .pair-col p:last-child {
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .pair-col:last-child p:last-child {
+    color: var(--ink);
+  }
+
+  .pair-metric {
+    margin-block-start: var(--s-4);
+    padding-block-start: var(--s-3);
+    border-top: var(--border);
+    color: var(--accent);
+  }
+
+  .auto-rules {
+    margin-block-start: var(--s-6);
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 800px) {
+    .core-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-5);
+    }
+
+    .pair-cols {
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+    }
+
+    .timeline-row {
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+  }
+</style>

@@ -1,8 +1,15 @@
 # NetFX Tech — Design Plan
 
-The brief in one line: a skeptical operations manager at a 60-person hydraulics
-distributor should land here and think, within 15 seconds, "these people run
-serious systems and they're nothing like the last three MSPs that pitched us."
+The brief in one line: a skeptical operations manager — at a school district,
+a dental practice, a property management firm, or a hydraulics distributor —
+should land here and think, within 15 seconds, "these people run serious
+systems and they're nothing like the last three IT providers that pitched us."
+
+> **v2 revision (June 2026):** repositioned from infrastructure-boutique to
+> full-service MSP (help desk + sysadmins + engineers), recolored to the
+> logo's charcoal/azure palette, and de-jargoned the copy — named tools
+> (Patroni, etcd, n8n) replaced with outcomes in plain language. The runbook
+> aesthetic, console hero, type system, and layout language carry over intact.
 
 ## Concept: the public runbook
 
@@ -15,21 +22,22 @@ indicators that mean something.
 
 ## 1. Token system
 
-### Color (5 named hex values + 2 functional shades)
+### Color (v2 — derived from the NetFX logo: charcoal "Net", azure "FX")
 
 | Token        | Hex       | Role |
 |--------------|-----------|------|
-| `--ink`      | `#15201E` | Text on light, deepest surfaces. A graphite with green in it — never pure black. |
-| `--pine`     | `#1E3D38` | Deep petrol. Dark "console" bands, emphasis text, borders on hover. |
-| `--paper`    | `#EFF2EE` | Page background. Cool gray-green — institutional paper, not cream. |
-| `--mist`     | `#D9E0D9` | Rules, panel borders, secondary surfaces. |
-| `--signal`   | `#A8531A` | Accent on light backgrounds (links, markers). Burnt signal amber, AA on paper. |
-| `--signal-hi`| `#F2B04A` | Accent on dark backgrounds — amber phosphor, the color of a serious terminal. |
-| `--status-ok`| `#2E8C63` | Semantic only: tiny status dots and "operational" markers. Never decorative. |
+| `--ink`      | `#20262B` | Text on light. The logo's charcoal, never pure black. |
+| `--steel`    | `#14344C` | Deep steel blue. Dark "console" bands, emphasis, borders on hover. |
+| `--paper`    | `#F1F3F5` | Page background. Cool neutral gray — institutional paper, not cream. |
+| `--mist`     | `#D7DDE2` | Rules, panel borders, secondary surfaces. |
+| `--accent`   | `#136094` | The logo's core azure, darkened to AA. Links and markers on light. |
+| `--accent-hi`| `#58B9E6` | The logo's bright azure. Accent on dark console surfaces. |
+| `--status-ok`| `#2E8C63` | Semantic only: status dots and checks (`#1E6B49` when used as text). |
 
-The dark sections are unmistakably *petrol*, not near-black, and the accent is
-amber phosphor, not green — the palette says "control room," and no other MSP
-in Orange County is wearing it.
+Blue is the default color of IT — what keeps this from going generic is that
+it is *the logo's* specific charcoal-and-azure pair applied through the
+control-room motif (deep steel bands, bright azure as the phosphor color),
+not corporate-blue gradients on white.
 
 ### Type
 
