@@ -1,9 +1,9 @@
 services:
-  website:
+  netfx-website:
     build: .
     image: netfx-website:latest
     container_name: netfx-website
     restart: unless-stopped
     ports:
       # Adjust the host port to whatever your HAProxy/Nginx edge expects.
-      - "8080:80"
+      - "28080:80"
