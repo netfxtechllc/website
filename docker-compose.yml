@@ -3,7 +3,13 @@ services:
     build: .
     image: netfx-website:latest
     container_name: netfx-website
-    restart: unless-stopped
     ports:
       # Adjust the host port to whatever your HAProxy/Nginx edge expects.
       - "28080:80"
+    networks:
+      - traefik
+    restart: always
+
+networks:
+  traefik:
+    external: true

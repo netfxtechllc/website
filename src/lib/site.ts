@@ -24,6 +24,5 @@ export const NAV = [
   { label: 'Results', href: '/case-studies/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
-  // { label: 'Client Login', href: 'https://app.netfxtech.com/', external: true },
-  { label: 'Client Login', href: 'https://netfxtech.com/odoo', external: true },
+  { label: 'Client Login', href: 'https://netfx.tech/odoo', external: true },
 ] as const;
