@@ -4,6 +4,10 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+ARG MATOMO_URL=
+ARG MATOMO_SITE_ID=
+ENV MATOMO_URL=$MATOMO_URL
+ENV MATOMO_SITE_ID=$MATOMO_SITE_ID
 RUN npm run build
 
 # Stage 2: serve dist/ with nginx

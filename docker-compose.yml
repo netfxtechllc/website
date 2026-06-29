@@ -1,6 +1,10 @@
 services:
   netfx-website:
-    build: .
+    build:
+      context: .
+      args:
+        MATOMO_URL: ${MATOMO_URL:-}
+        MATOMO_SITE_ID: ${MATOMO_SITE_ID:-}
     image: netfx-website:latest
     container_name: netfx-website
     ports:

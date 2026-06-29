@@ -1,0 +1,60 @@
+---
+const configuredUrl = import.meta.env.MATOMO_URL?.trim() ?? '';
+const configuredSiteId = import.meta.env.MATOMO_SITE_ID?.trim() ?? '';
+const hasUrl = configuredUrl !== '';
+const hasSiteId = configuredSiteId !== '';
+
+if (hasUrl !== hasSiteId) {
+  throw new Error('MATOMO_URL and MATOMO_SITE_ID must either both be set or both be empty.');
+}
+
+let matomoUrl = '';
+
+if (hasUrl) {
+  let parsedUrl: URL;
+
+  try {
+    parsedUrl = new URL(configuredUrl);
+  } catch {
+    throw new Error('MATOMO_URL must be a valid absolute URL.');
+  }
+
+  if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+    throw new Error('MATOMO_URL must use http:// or https://.');
+  }
+
+  matomoUrl = parsedUrl.href.endsWith('/') ? parsedUrl.href : `${parsedUrl.href}/`;
+}
+
+if (hasSiteId && !/^[1-9]\d*$/.test(configuredSiteId)) {
+  throw new Error('MATOMO_SITE_ID must be a positive integer.');
+}
+
+const enabled = hasUrl && hasSiteId;
+const siteId = configuredSiteId;
+---
+
+{
+  enabled && (
+    <script is:inline define:vars={{ matomoUrl, siteId }}>
+      var _paq = (window._paq = window._paq || []);
+      _paq.push(['disableCookies']);
+      _paq.push(['setDoNotTrack', true]);
+      _paq.push(['trackPageView']);
+      _paq.push(['enableLinkTracking']);
+
+      (function () {
+        _paq.push(['setTrackerUrl', matomoUrl + 'matomo.php']);
+        _paq.push(['setSiteId', siteId]);
+
+        var documentNode = document;
+        var trackerScript = documentNode.createElement('script');
+        var firstScript = documentNode.getElementsByTagName('script')[0];
+
+        trackerScript.async = true;
+        trackerScript.src = matomoUrl + 'matomo.js';
+        firstScript.parentNode.insertBefore(trackerScript, firstScript);
+      })();
+    </script>
+  )
+}
