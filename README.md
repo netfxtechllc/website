@@ -88,7 +88,7 @@ Dockerfile, docker-compose.yml
 |------|-------|
 | **Form endpoint** — point at your backend or n8n webhook | `src/lib/site.ts` |
 | **Production domain** — confirm `www.netfxtech.com` | `astro.config.mjs` |
-| **Response commitments** — "help desk first reply ≤ 15 min, business hours" and "engineer engaged ≤ 15 min for systems-down, 24/7": confirm you'll stand behind these | `src/lib/site.ts`, `how-we-work.astro`, `services/helpdesk-support.astro` |
+| **Response commitments** — "help desk first reply ≤ 30 min" and "engineer engaged ≤ 15 min for systems-down, 24/7": confirm you'll stand behind these | `src/lib/site.ts`, `how-we-work.astro`, `services/helpdesk-support.astro` |
 | **Case studies CS-02/03/05** — school district, dental practice, and property management stories were written to be plausible from your client list; verify details and numbers before launch | `src/pages/case-studies.astro` |
 | **Naming the school district** — everything is anonymized; if the district allows being named, CS-02 gets much stronger | `src/pages/case-studies.astro` |
 | **Favicon** — still the typographic placeholder; can be cut from the logo's "FX" mark | `public/favicon.svg` |

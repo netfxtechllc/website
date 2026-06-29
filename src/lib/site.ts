@@ -9,7 +9,7 @@ export const SITE = {
   phoneHref: 'tel:+19494136641',
   city: 'Irvine',
   region: 'CA',
-  responseCommitment: 'A person replies within 15 minutes during business hours, 7am–6pm Pacific.',
+  responseCommitment: 'A person replies within 30 minutes during business hours, 7am–6pm Pacific.',
 } as const;
 
 // Where the contact form POSTs (JSON body: { name, company, message, email }).
