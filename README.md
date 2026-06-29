@@ -9,8 +9,8 @@ Design rationale and token system: see [DESIGN.md](DESIGN.md).
   is the mobile nav toggle, the hero console animation, and the contact form
   handler (a few KB total).
 - **Self-hosted fonts** via Fontsource (Archivo Variable, Public Sans Variable,
-  IBM Plex Mono). Nothing on the site phones home — no CDN fonts, no analytics,
-  no third-party embeds.
+  IBM Plex Mono), optional self-hosted Matomo analytics, and no third-party
+  embeds.
 - **Docker** — multi-stage build (Node → Nginx) for self-hosted deployment.
 
 ## Develop & build
@@ -54,6 +54,28 @@ Everything deploy-specific lives in [src/lib/site.ts](src/lib/site.ts):
   (`{ name, email, company, message }` as JSON; falls back to a regular form
   POST when JS is off). Instructions for pointing it at an n8n Webhook node are
   in the comment above the constant.
+
+### Matomo analytics
+
+Copy `.env.example` to `.env` and set both values:
+
+```dotenv
+MATOMO_URL=https://analytics.example.com/
+MATOMO_SITE_ID=1
+```
+
+`MATOMO_URL` is the base URL of the Matomo installation, not the path to
+`matomo.php`. Tracking is disabled when both values are empty. A build fails if
+only one value is set or either value is invalid. The tracker respects browser
+Do Not Track and disables Matomo cookies.
+
+Astro reads these values during `npm run build`. Docker Compose passes the same
+values from `.env` into the image's build stage, so rebuild the image after
+changing them:
+
+```bash
+docker compose up -d --build
+```
 
 ## Structure
 
