@@ -145,5 +145,8 @@ vite.config.ts.timestamp-*
 # Astro
 .astro/
 
+# Cloudflare Wrangler local state
+.wrangler/
+
 # Scripted files
 .scripts/

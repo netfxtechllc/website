@@ -11,39 +11,81 @@ Design rationale and token system: see [DESIGN.md](DESIGN.md).
 - **Self-hosted fonts** via Fontsource (Archivo Variable, Public Sans Variable,
   IBM Plex Mono), optional self-hosted Matomo analytics, and no third-party
   embeds.
-- **Docker** — multi-stage build (Node → Nginx) for self-hosted deployment.
+- **Cloudflare Pages** — static hosting from `dist/`, with preview deployments,
+  immutable asset caching, security headers, and a custom 404 page.
 
 ## Develop & build
+
+Node.js 22 is required (the version used by Cloudflare Pages is pinned in
+`.node-version`).
 
 ```bash
 npm install
 npm run dev        # dev server at localhost:4321
 npm run build      # static output in dist/
 npm run preview    # serve dist/ locally
+npm run preview:cloudflare  # build and serve with the Pages runtime
 npx astro check    # type-check components
 ```
 
-## Deploy with Docker (recommended)
+## Deploy to Cloudflare Pages (recommended)
+
+The site is statically rendered, so it does not need the Astro Cloudflare
+adapter or a Pages Function.
+
+### Git integration
+
+1. In Cloudflare, open **Workers & Pages → Create application → Pages → Import
+   an existing Git repository**.
+2. Select this repository and use:
+
+   | Setting | Value |
+   |---|---|
+   | Production branch | `main` |
+   | Framework preset | `Astro` |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
+
+3. Under **Settings → Environment variables**, add `MATOMO_URL` and
+   `MATOMO_SITE_ID` for both Production and Preview if analytics should be
+   enabled. Leave both unset to disable tracking.
+4. Deploy, then add `www.netfxtech.com` under **Custom domains**. The production
+   origin in `astro.config.mjs` is already set to this hostname.
+5. Redirect `netfxtech.com` to `https://www.netfxtech.com` with a Cloudflare
+   Bulk Redirect so the canonical hostname is used consistently.
+
+Every push to `main` will deploy production. Other branches and pull requests
+receive preview deployments. `public/_headers` applies the existing security
+headers, caches Astro's hashed assets immutably, and prevents the `pages.dev`
+hosts from being indexed. Cloudflare Pages automatically serves the generated
+top-level `404.html` for missing routes.
+
+### Direct upload with Wrangler
+
+Wrangler is included for local Pages previews and manual deployment. After
+authenticating, you can upload to the existing Git-integrated project:
+
+```bash
+npx wrangler login
+npm run deploy:cloudflare
+```
+
+For a manual-only Direct Upload project, run
+`npx wrangler pages project create netfxtech --production-branch main` once
+before deploying. Do not create a second Direct Upload project for a repository
+already connected through Pages Git integration. If an existing project has a
+different name, update `name` in `wrangler.jsonc`.
+
+## Legacy self-hosted deployment
+
+The Docker/Nginx deployment remains available as a fallback:
 
 ```bash
 docker compose up -d --build
 ```
 
-Serves on host port **8080** (change the mapping in `docker-compose.yml` to fit
-your HAProxy/Nginx edge). The image builds the site from source and serves
-`dist/` with Nginx: gzip on, immutable cache headers for hashed assets,
-`404.html` wired up as the error page, and a container healthcheck included.
-Nginx config lives in [docker/nginx.conf](docker/nginx.conf).
-
-## Deploy as plain files
-
-`dist/` is plain static files — drop it behind any web server.
-
-1. Set the production origin in `astro.config.mjs` (`site:`) — it drives
-   canonical URLs, OG tags, sitemap, and JSON-LD.
-2. `npm run build`
-3. Sync `dist/` to your web root and serve `404.html` for missing routes
-   (Nginx: `error_page 404 /404.html;`).
+It serves the site on host port `28080`. Cloudflare Pages is the primary
+deployment target.
 
 ## Configuration
 
@@ -69,9 +111,10 @@ MATOMO_SITE_ID=1
 only one value is set or either value is invalid. The tracker respects browser
 Do Not Track and disables Matomo cookies.
 
-Astro reads these values during `npm run build`. Docker Compose passes the same
-values from `.env` into the image's build stage, so rebuild the image after
-changing them:
+Astro reads these values during `npm run build`. For Cloudflare's Git
+integration, configure the variables in the Pages dashboard before deploying.
+Docker Compose passes the same values from `.env` into the image's build stage,
+so rebuild the image after changing them:
 
 ```bash
 docker compose up -d --build
@@ -100,6 +143,8 @@ src/
     sitemap.xml.ts            static sitemap endpoint
   styles/global.css           token system + shared component styles
   lib/site.ts                 site constants + FORM_ENDPOINT
+public/_headers               Cloudflare Pages headers and cache policy
+wrangler.jsonc                Cloudflare Pages project configuration
 docker/nginx.conf             container web server config
 Dockerfile, docker-compose.yml
 ```
