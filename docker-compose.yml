@@ -1,15 +1,29 @@
 services:
   netfx-website:
+    image: netfx-website:latest
     build:
       context: .
       args:
         MATOMO_URL: ${MATOMO_URL:-}
         MATOMO_SITE_ID: ${MATOMO_SITE_ID:-}
-    image: netfx-website:latest
     container_name: netfx-website
     ports:
       # Adjust the host port to whatever your HAProxy/Nginx edge expects.
       - "28080:80"
+
+    labels:
+      - "traefik.enable=true"
+
+      - "traefik.http.routers.website.rule=Host(`netfxtech.com`)"
+
+      - "traefik.http.routers.website.entrypoints=${TRAEFIK_ENTRYPOINT:-https}"
+
+      - "traefik.http.services.website.loadbalancer.server.port=80"
+
+      - "traefik.http.middlewares.website-headers.headers.frameDeny=false"
+      - "traefik.http.middlewares.website-headers.headers.contentTypeNosniff=true"
+      - "traefik.http.middlewares.website-headers.headers.referrerPolicy=strict-origin-when-cross-origin"
+
     networks:
       - traefik
     restart: always

@@ -1,6 +1,6 @@
 ---
-const configuredUrl = import.meta.env.MATOMO_URL?.trim() ?? '';
-const configuredSiteId = import.meta.env.MATOMO_SITE_ID?.trim() ?? '';
+const configuredUrl = String(import.meta.env.MATOMO_URL ?? '').trim();
+const configuredSiteId = String(import.meta.env.MATOMO_SITE_ID ?? '').trim();
 const hasUrl = configuredUrl !== '';
 const hasSiteId = configuredSiteId !== '';
 
