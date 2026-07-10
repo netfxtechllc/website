@@ -3,10 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "preview:cloudflare": "npm run build && wrangler pages dev",
+    "deploy:cloudflare": "npm run build && wrangler pages deploy"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.2.5",
@@ -16,6 +21,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.107.0"
   }
 }
