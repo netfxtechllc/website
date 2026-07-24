@@ -1,0 +1,26 @@
+---
+const measurementId = String(import.meta.env.GOOGLE_ANALYTICS_ID ?? '').trim();
+
+if (measurementId !== '' && !/^G-[A-Z0-9]{6,}$/i.test(measurementId)) {
+  throw new Error('GOOGLE_ANALYTICS_ID must be a valid GA4 measurement ID, such as G-ABC123DE45.');
+}
+---
+
+{
+  measurementId && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+      <script is:inline define:vars={{ measurementId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', measurementId, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        });
+      </script>
+    </>
+  )
+}

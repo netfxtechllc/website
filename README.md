@@ -9,8 +9,8 @@ Design rationale and token system: see [DESIGN.md](DESIGN.md).
   is the mobile nav toggle, the hero console animation, and the contact form
   handler (a few KB total).
 - **Self-hosted fonts** via Fontsource (Archivo Variable, Public Sans Variable,
-  IBM Plex Mono), optional self-hosted Matomo analytics, and no third-party
-  embeds.
+  IBM Plex Mono), optional self-hosted Matomo and Google Analytics, and no
+  social-media embeds.
 - **Cloudflare Pages** — static hosting from `dist/`, with preview deployments,
   immutable asset caching, security headers, and a custom 404 page.
 
@@ -47,8 +47,9 @@ adapter or a Pages Function.
    | Build output directory | `dist` |
 
 3. Under **Settings → Environment variables**, add `MATOMO_URL` and
-   `MATOMO_SITE_ID` for both Production and Preview if analytics should be
-   enabled. Leave both unset to disable tracking.
+   `MATOMO_SITE_ID` to enable Matomo, and/or `GOOGLE_ANALYTICS_ID` to enable
+   Google Analytics, for both Production and Preview. Leave a tracker’s values
+   unset to disable it.
 4. Deploy, then add `www.netfxtech.com` under **Custom domains**. The production
    origin in `astro.config.mjs` is already set to this hostname.
 5. Redirect `netfxtech.com` to `https://www.netfxtech.com` with a Cloudflare
@@ -97,9 +98,31 @@ Everything deploy-specific lives in [src/lib/site.ts](src/lib/site.ts):
   POST when JS is off). Instructions for pointing it at an n8n Webhook node are
   in the comment above the constant.
 
+### Google Analytics
+
+Copy `.env.example` to `.env` and set your GA4 measurement ID:
+
+```dotenv
+GOOGLE_ANALYTICS_ID=G-ABC123DE45
+```
+
+Find the ID in **Google Analytics → Admin → Data streams**. It begins with
+`G-`. Tracking is disabled when the variable is empty, and a build fails if it
+is not a valid GA4 measurement ID. Google signals and ad-personalization signals
+are disabled in the tracker configuration.
+
+Astro reads these values during `npm run build`. For Cloudflare's Git
+integration, configure the variables in the Pages dashboard before deploying.
+Docker Compose passes the same value from `.env` into the image's build stage,
+so rebuild the image after changing it:
+
+```bash
+docker compose up -d --build
+```
+
 ### Matomo analytics
 
-Copy `.env.example` to `.env` and set both values:
+Matomo remains independently configurable. Set both values to enable it:
 
 ```dotenv
 MATOMO_URL=https://analytics.example.com/
@@ -110,15 +133,6 @@ MATOMO_SITE_ID=1
 `matomo.php`. Tracking is disabled when both values are empty. A build fails if
 only one value is set or either value is invalid. The tracker respects browser
 Do Not Track and disables Matomo cookies.
-
-Astro reads these values during `npm run build`. For Cloudflare's Git
-integration, configure the variables in the Pages dashboard before deploying.
-Docker Compose passes the same values from `.env` into the image's build stage,
-so rebuild the image after changing them:
-
-```bash
-docker compose up -d --build
-```
 
 ## Structure
 
