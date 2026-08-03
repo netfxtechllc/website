@@ -7,6 +7,8 @@ services:
         MATOMO_URL: ${MATOMO_URL:-}
         MATOMO_SITE_ID: ${MATOMO_SITE_ID:-}
         GOOGLE_ANALYTICS_ID: ${GOOGLE_ANALYTICS_ID:-}
+        POSTHOG_KEY: ${POSTHOG_KEY:-}
+        POSTHOG_HOST: ${POSTHOG_HOST:-}
     container_name: netfx-website
     ports:
       # Adjust the host port to whatever your HAProxy/Nginx edge expects.
