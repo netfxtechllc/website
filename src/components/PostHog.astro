@@ -1,0 +1,68 @@
+---
+const configuredKey = String(import.meta.env.POSTHOG_KEY ?? '').trim();
+const configuredHost = String(import.meta.env.POSTHOG_HOST ?? '').trim();
+
+if (configuredKey !== '' && !/^phc_[A-Za-z0-9]{20,}$/.test(configuredKey)) {
+  throw new Error('POSTHOG_KEY must be a PostHog project API key, such as phc_ABC123....');
+}
+
+// PostHog's US cloud region. Override with POSTHOG_HOST for the EU region
+// (https://eu.i.posthog.com), a self-hosted instance, or a reverse proxy.
+let apiHost = 'https://us.i.posthog.com';
+
+if (configuredHost !== '') {
+  let parsedHost: URL;
+
+  try {
+    parsedHost = new URL(configuredHost);
+  } catch {
+    throw new Error('POSTHOG_HOST must be a valid absolute URL.');
+  }
+
+  if (!['http:', 'https:'].includes(parsedHost.protocol)) {
+    throw new Error('POSTHOG_HOST must use http:// or https://.');
+  }
+
+  apiHost = parsedHost.href.replace(/\/$/, '');
+}
+
+const enabled = configuredKey !== '';
+const posthogKey = configuredKey;
+---
+
+{
+  enabled && (
+    <script is:inline define:vars={{ posthogKey, apiHost }}>
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+
+      window.posthog.init(posthogKey, {
+        api_host: apiHost,
+        // Because api_host is a reverse proxy, the SDK cannot derive the PostHog
+        // app origin on its own. Without this, session replay links and the
+        // toolbar point at the proxy instead of the app. Change to
+        // https://eu.posthog.com if the project ever moves to the EU region.
+        ui_host: 'https://us.posthog.com',
+        // Behaviour baseline. Bumping this date opts into newer PostHog
+        // defaults; leaving it pinned keeps behaviour stable across upgrades.
+        defaults: '2026-06-25',
+        // Only create person profiles for visitors we explicitly identify;
+        // anonymous pageviews stay anonymous.
+        person_profiles: 'identified_only',
+        // Autocapture, heatmaps, web vitals, error tracking, and session replay
+        // are all left to the toggles in PostHog → Settings, so this file is not
+        // a second place to remember.
+        session_recording: {
+          // The contact form collects name, email, company, and message. Mask
+          // input values and drop network payloads so replays never carry what a
+          // visitor typed. Remove these if you deliberately want that detail.
+          maskAllInputs: true,
+          maskCapturedNetworkRequestFn: function (request) {
+            request.requestBody = undefined;
+            request.responseBody = undefined;
+            return request;
+          },
+        },
+      });
+    </script>
+  )
+}

@@ -9,8 +9,8 @@ Design rationale and token system: see [DESIGN.md](DESIGN.md).
   is the mobile nav toggle, the hero console animation, and the contact form
   handler (a few KB total).
 - **Self-hosted fonts** via Fontsource (Archivo Variable, Public Sans Variable,
-  IBM Plex Mono), optional self-hosted Matomo and Google Analytics, and no
-  social-media embeds.
+  IBM Plex Mono), optional self-hosted Matomo, Google Analytics, and PostHog,
+  and no social-media embeds.
 - **Cloudflare Pages** — static hosting from `dist/`, with preview deployments,
   immutable asset caching, security headers, and a custom 404 page.
 
@@ -47,9 +47,10 @@ adapter or a Pages Function.
    | Build output directory | `dist` |
 
 3. Under **Settings → Environment variables**, add `MATOMO_URL` and
-   `MATOMO_SITE_ID` to enable Matomo, and/or `GOOGLE_ANALYTICS_ID` to enable
-   Google Analytics, for both Production and Preview. Leave a tracker’s values
-   unset to disable it.
+   `MATOMO_SITE_ID` to enable Matomo, `GOOGLE_ANALYTICS_ID` to enable Google
+   Analytics, and/or `POSTHOG_KEY` (plus optional `POSTHOG_HOST`) to enable
+   PostHog, for both Production and Preview. Leave a tracker’s values unset to
+   disable it.
 4. Deploy, then add `www.netfxtech.com` under **Custom domains**. The production
    origin in `astro.config.mjs` is already set to this hostname.
 5. Redirect `netfxtech.com` to `https://www.netfxtech.com` with a Cloudflare
@@ -134,6 +135,44 @@ MATOMO_SITE_ID=1
 only one value is set or either value is invalid. The tracker respects browser
 Do Not Track and disables Matomo cookies.
 
+### PostHog
+
+PostHog is also independently configurable. Set the project API key to enable it:
+
+```dotenv
+POSTHOG_KEY=phc_ABC123DE45ABC123DE45ABC123DE45ABC
+POSTHOG_HOST=https://us.i.posthog.com
+```
+
+Find the key in **PostHog → Settings → Project → Project API key**. It begins
+with `phc_` and is a public, client-side key, so it is safe to ship in the built
+HTML. Tracking is disabled when `POSTHOG_KEY` is empty, and a build fails if the
+key is malformed.
+
+`POSTHOG_HOST` is optional and defaults to `https://us.i.posthog.com`. Set it to
+`https://eu.i.posthog.com` for the EU region, or to the base URL of a
+self-hosted instance or reverse proxy. Production uses the managed reverse proxy
+at `https://assets.netfxtech.com`.
+
+Which products are on is controlled in **PostHog → Settings**, not in this
+repository. Autocapture, heatmaps, session replay, web vitals, error tracking,
+surveys, and feature flags all read their server-side toggle at runtime, so
+turning one on in PostHog takes effect without a rebuild. The component sets
+only four things itself:
+
+- `ui_host` — the reverse proxy hides the app origin from the SDK, so replay
+  links and the toolbar need it spelled out. Update it if the project region
+  changes.
+- `defaults` — pins the PostHog behaviour baseline so an SDK upgrade cannot
+  silently change what is captured.
+- `person_profiles: 'identified_only'` — anonymous pageviews stay anonymous.
+- `session_recording` masking — the contact form collects name, email, company,
+  and message, so input values are masked and network request/response bodies
+  are dropped before a replay is uploaded. Note that the project's own
+  "record network payloads" and "console logs" settings are enabled server-side;
+  the masking here is what keeps form contents out of replays. Remove it only
+  deliberately.
+
 ## Structure
 
 ```
@@ -147,6 +186,9 @@ src/
     SectionHead.astro         numbered section headers
     CtaBand.astro             dark CTA band, per-page copy via props
     Faq.astro                 details/summary FAQ + FAQPage schema
+    GoogleAnalytics.astro     optional GA4 tag (env-gated)
+    Matomo.astro              optional Matomo tracker (env-gated)
+    PostHog.astro             optional PostHog snippet (env-gated)
   pages/
     index.astro               home
     services/                 index + helpdesk-support, managed-it,
