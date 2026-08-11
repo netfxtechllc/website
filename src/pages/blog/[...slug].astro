@@ -54,7 +54,7 @@ const articleSchema = {
 
   <article>
     <header class="post-intro">
-      <div class="container">
+      <div class="container post-width">
         <p class="kicker">
           <a class="kicker-link" href={BLOG.base}>{BLOG.label}</a>
         </p>
@@ -76,7 +76,7 @@ const articleSchema = {
       </div>
     </header>
 
-    <div class="container post-shell">
+    <div class="container post-width post-shell">
       {
         showContents && (
           <nav class="panel contents" aria-labelledby="contents-head">
@@ -99,7 +99,7 @@ const articleSchema = {
       </div>
     </div>
 
-    <footer class="container post-footer">
+    <footer class="container post-width post-footer">
       {
         post.data.tags.length > 0 && (
           <ul class="tags console-text" aria-label="Topics">
@@ -139,6 +139,13 @@ const articleSchema = {
 </BaseLayout>
 
 <style>
+  /* Reading pages run narrower than the marketing container: the prose column
+     stays at its measure and the contents rail sits beside it, not stranded
+     against a 1180px edge. */
+  .post-width {
+    width: min(100% - 2 * var(--s-5), 1040px);
+  }
+
   .post-intro {
     padding-block: var(--s-8) var(--s-7);
     border-bottom: var(--border);
@@ -181,10 +188,14 @@ const articleSchema = {
 
   .post-shell {
     display: grid;
-    grid-template-columns: 1fr minmax(0, 230px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 230px);
     align-items: start;
     gap: var(--s-8);
     padding-block: var(--s-8);
+  }
+
+  .post-shell .prose {
+    max-width: 68ch;
   }
 
   .contents {
