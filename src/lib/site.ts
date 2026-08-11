@@ -22,6 +22,7 @@ export const NAV = [
   { label: 'Services', href: '/services/' },
   { label: 'How we work', href: '/how-we-work/' },
   { label: 'Results', href: '/case-studies/' },
+  { label: 'Field notes', href: '/blog/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
   { label: 'Client Login', href: 'https://netfx.tech/odoo', external: true },

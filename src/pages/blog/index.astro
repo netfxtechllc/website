@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { BLOG, formatDate, getPublishedPosts, isoDate, postUrl, readingTime } from '../../lib/blog';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title="Field notes — plain-language IT writing from NetFX Tech"
+  description="Notes on the systems we run: AI voice-cloning fraud, restore drills, choosing an IT provider, ERP upgrades, and email fraud. Written for the person who has to make the call, not for other engineers."
+>
+  <PageIntro
+    code={BLOG.code}
+    label={BLOG.label}
+    title="What we've learned running other people's systems"
+    lede="No vendor press releases and no fear-selling. These are the things we end up explaining on calls often enough that they were worth writing down properly."
+  >
+    <p class="feed-link console-text">
+      <a href="/blog/rss.xml">subscribe via RSS</a>
+    </p>
+  </PageIntro>
+
+  <section class="section">
+    <div class="container">
+      <ol class="note-list">
+        {
+          posts.map((post) => (
+            <li class="note">
+              <article>
+                <p class="note-meta console-text">
+                  <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+                  <span class="t">{readingTime(post.body)}</span>
+                </p>
+
+                <div class="note-body">
+                  <h2>
+                    <a href={postUrl(post)}>{post.data.title}</a>
+                  </h2>
+                  <p class="note-desc">{post.data.description}</p>
+                  {post.data.tags.length > 0 && (
+                    <ul class="tags console-text" aria-label="Topics">
+                      {post.data.tags.map((tag) => (
+                        <li>{tag}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Reading this because something on the list worries you?"
+    body="If one of these describes your business — untested backups, a payment process a phone call could bypass, an upgrade nobody will approve — that is exactly what the 20-minute review is for."
+  />
+</BaseLayout>
+
+<style>
+  .feed-link {
+    margin-block-start: var(--s-5);
+  }
+
+  .feed-link a {
+    text-decoration-thickness: 1px;
+  }
+
+  .note-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--border);
+  }
+
+  .note {
+    border-bottom: var(--border);
+    max-width: none;
+  }
+
+  .note article {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: var(--s-6);
+    padding-block: var(--s-6);
+    /* The accent rule slides in on hover — the only motion on this page. */
+    border-left: 1.5px solid transparent;
+    padding-left: 0;
+    transition: border-color 140ms ease, padding-left 140ms ease;
+  }
+
+  .note:hover article,
+  .note:focus-within article {
+    border-left-color: var(--accent);
+    padding-left: var(--s-4);
+  }
+
+  .note-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+    color: var(--accent);
+    margin: 0;
+    padding-block-start: 0.35em;
+  }
+
+  .note-meta .t {
+    color: var(--ink-soft);
+  }
+
+  .note-body h2 {
+    font-size: var(--text-xl);
+    max-width: 34ch;
+  }
+
+  .note-body h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .note-body h2 a:hover {
+    color: var(--accent);
+  }
+
+  .note-desc {
+    margin-block-start: var(--s-3);
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin: var(--s-4) 0 0;
+    padding: 0;
+  }
+
+  .tags li {
+    border: var(--border);
+    border-radius: var(--radius);
+    padding: 2px var(--s-2);
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 720px) {
+    .note article {
+      grid-template-columns: 1fr;
+      gap: var(--s-3);
+    }
+
+    .note-meta {
+      flex-direction: row;
+      gap: var(--s-4);
+      padding-block-start: 0;
+    }
+  }
+</style>

@@ -530,6 +530,119 @@ kbd {
   color: var(--accent-hi);
 }
 
+/* --- Long-form article prose (Markdown output) -------------------------------
+   Blog posts render unstyled Markdown, so these rules are global rather than
+   scoped. Headings carry the same short accent rule the .kicker uses. */
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-block-start: var(--s-4);
+}
+
+.prose h2 {
+  font-size: var(--text-xl);
+  margin-block-start: var(--s-7);
+  scroll-margin-top: 88px;
+}
+
+.prose h2::before {
+  content: '';
+  display: block;
+  width: var(--s-6);
+  height: 1.5px;
+  background: var(--accent);
+  opacity: 0.6;
+  margin-block-end: var(--s-4);
+}
+
+.prose h3 {
+  font-size: var(--text-lg);
+  margin-block-start: var(--s-6);
+  scroll-margin-top: 88px;
+}
+
+.prose h2 + h3 {
+  margin-block-start: var(--s-5);
+}
+
+.prose ul,
+.prose ol {
+  padding-inline-start: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-block-start: var(--s-2);
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--accent);
+  padding-inline-start: var(--s-5);
+  color: var(--ink-soft);
+}
+
+.prose hr {
+  border: none;
+  border-top: var(--border);
+  margin-block: var(--s-7);
+}
+
+.prose code {
+  background: var(--mist);
+  border-radius: var(--radius);
+  padding: 0.1em 0.35em;
+}
+
+.prose pre {
+  background: var(--steel-deep);
+  color: var(--paper-on-dark);
+  border-radius: var(--radius);
+  padding: var(--s-4);
+  overflow-x: auto;
+  font-size: var(--text-sm);
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.prose :is(th, td) {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--s-3) var(--s-4);
+  border: var(--border);
+}
+
+.prose th {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--mist);
+}
+
+.prose img {
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
 /* --- Motion ------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {

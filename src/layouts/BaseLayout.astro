@@ -14,9 +14,11 @@ import { SITE } from '../lib/site';
 interface Props {
   title: string;
   description: string;
+  /** Blog posts set this to 'article'; everything else is a 'website'. */
+  ogType?: 'website' | 'article';
 }
 
-const { title, description } = Astro.props;
+const { title, description, ogType = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const localBusiness = {
@@ -58,7 +60,7 @@ const localBusiness = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="generator" content={Astro.generator} />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -67,6 +69,7 @@ const localBusiness = {
 
     <meta name="theme-color" content="#14344c" />
     <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+    <slot name="head" />
     <GoogleAnalytics />
     <PostHog />
   </head>
