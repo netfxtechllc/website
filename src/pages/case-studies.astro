@@ -10,7 +10,7 @@ const studies = [
     client: 'Industrial distributor',
     title: 'The 2:14am server failure nobody noticed',
     situation:
-      'Their order system ran on a single database server — the classic setup. It had been "fine for years," which is what every single point of failure says right up until it isn\'t.',
+      'Their order system ran on a single database server, the classic setup. It had been "fine for years," which is what every single point of failure says right up until it isn\'t.',
     built: [
       'Replaced the lone server with a clustered setup: if one machine fails, a standby takes over automatically',
       'Spread the cluster across two locations so even a site problem doesn\'t stop orders',
@@ -18,11 +18,11 @@ const studies = [
       'Rehearsed the failure on purpose, repeatedly, until the recovery was boring',
     ],
     result:
-      'Months later, the main server died at 2:14am — real hardware failure, not a drill. The standby took over in 4.2 seconds. No orders lost, no late-night calls, no morning crisis. The client read about it in our incident note over coffee.',
+      'Months later, the main server died at 2:14am: real hardware failure, not a drill. The standby took over in 4.2 seconds. No orders lost, no late-night calls, no morning crisis. The client read about it in our incident note over coffee.',
     metrics: [
       ['recovery time', '4.2 seconds, automatic'],
       ['orders lost', 'zero'],
-      ['humans woken up', 'one — ours, to verify'],
+      ['humans woken up', 'one (ours, to verify)'],
     ],
   },
   {
@@ -35,7 +35,7 @@ const studies = [
     built: [
       'A summer readiness program: every classroom device refreshed, tested, and ready before staff returned',
       'Wireless coverage reviewed and reinforced at the campuses that struggled the year before',
-      'Monitoring on the systems that matter at 8am — sign-ins, wi-fi, classroom tools — watched live during opening week',
+      'Monitoring on the systems that matter at 8am (sign-ins, wi-fi, classroom tools), watched live during opening week',
       'A surge plan for our help desk so the first-week flood of tickets got answered in minutes, not days',
     ],
     result:
@@ -54,13 +54,13 @@ const studies = [
     situation:
       'The practice ran on its practice-management software, hosted on an aging server in a closet. Backups existed in theory, nobody had ever tested a restore, and the HIPAA security paperwork was a folder of good intentions. Their cyber-insurance renewal questionnaire is what finally forced the question.',
     built: [
-      'Encrypted, off-site backups with scheduled restore tests — and reports the practice can hand to an auditor',
+      'Encrypted, off-site backups with scheduled restore tests, plus reports the practice can hand to an auditor',
       'Multi-factor authentication on email and every administrative login',
       'Same-day access shutoff procedures for staff departures, documented',
       'A written security plan mapped to HIPAA requirements, with evidence filed for each control, under a signed business associate agreement',
     ],
     result:
-      'The insurance questionnaire went from a fire drill to an afternoon. Then we ran a full recovery drill: simulated server loss, restore from backup, practice back to scheduling patients in 45 minutes. The owner watched it happen — which is the point.',
+      'The insurance questionnaire went from a fire drill to an afternoon. Then we ran a full recovery drill: simulated server loss, restore from backup, practice back to scheduling patients in 45 minutes. The owner watched it happen, which is the point.',
     metrics: [
       ['recovery drill', 'back in 45 minutes'],
       ['restore tests', 'scheduled, with reports'],
@@ -73,7 +73,7 @@ const studies = [
     client: 'Manufacturer, ~100 staff, Orange County',
     title: 'An ERP version upgrade over one weekend',
     situation:
-      'Their ERP — the system that takes every order — was a heavily tailored Odoo setup, several versions behind. The previous vendor quoted a multi-week freeze on changes and couldn\'t say what would break. For a plant that enters orders every business day, that answer was the problem.',
+      'Their ERP, the system that takes every order, was a heavily tailored Odoo setup, several versions behind. The previous vendor quoted a multi-week freeze on changes and couldn\'t say what would break. For a plant that enters orders every business day, that answer was the problem.',
     built: [
       'Rebuilt the upgrade on a copy of their system first, fixing everything that broke where it couldn\'t hurt anyone',
       'Ran two timed full-dress rehearsals with their key people clicking through real daily workflows',
@@ -99,10 +99,10 @@ const studies = [
       'An automated pipeline that watches the shared inboxes and reads each document as it arrives',
       'Invoices matched to the right property and vendor, entered as drafts a person approves',
       'Maintenance requests turned into work orders in the right queue, with due dates',
-      'Anything the software isn\'t confident about flagged for human review — not guessed',
+      'Anything the software isn\'t confident about flagged for human review, not guessed',
     ],
     result:
-      'Roughly 40 hours a month of manual entry eliminated. The books now lag reality by hours instead of days, and the two employees moved to work that needs judgment. About one document in twenty still gets human eyes — exactly the ones that should.',
+      'Roughly 40 hours a month of manual entry eliminated. The books now lag reality by hours instead of days, and the two employees moved to work that needs judgment. About one document in twenty still gets human eyes, exactly the ones that should.',
     metrics: [
       ['manual entry removed', '~40 hours/month'],
       ['data-entry lag', 'days → hours'],
@@ -113,14 +113,14 @@ const studies = [
 ---
 
 <BaseLayout
-  title="Case studies — measured results from real engagements | NetFX Tech"
+  title="Case studies: measured results from real engagements | NetFX Tech"
   description="Five engagements, written like incident reports: a 4.2-second automatic server recovery, a smooth first day of school, a HIPAA-ready dental practice, a weekend ERP upgrade, and 40 hours/month of paperwork automated away."
 >
   <PageIntro
     code="04"
     label="results"
     title="Written like incident reports, because that's what we trust"
-    lede="Client names are withheld — our clients' systems are nobody else's business — but every number here is real and we'll discuss any of these engagements in detail on a call."
+    lede="Client names are withheld (our clients' systems are nobody else's business), but every number here is real and we'll discuss any of these engagements in detail on a call."
   />
 
   <section class="section">
@@ -171,7 +171,7 @@ const studies = [
 
   <CtaBand
     title="Want the unredacted version?"
-    body="On a call we can walk through any of these engagements in as much detail as you like — what we found, what it took, what went wrong along the way, and what it cost."
+    body="On a call we can walk through any of these engagements in as much detail as you like: what we found, what it took, what went wrong along the way, and what it cost."
   />
 </BaseLayout>
 

@@ -5,7 +5,7 @@ import { FORM_ENDPOINT, SITE } from '../lib/site';
 ---
 
 <BaseLayout
-  title="Contact — book a 20-minute IT review | NetFX Tech, Irvine CA"
+  title="Contact: book a 20-minute IT review | NetFX Tech, Irvine CA"
   description="Reach NetFX Tech directly: email, phone, or a short form. A person replies within 15 minutes during business hours, 7am–6pm Pacific. Irvine, serving Orange County and Southern California."
 >
   <PageIntro
@@ -22,7 +22,7 @@ import { FORM_ENDPOINT, SITE } from '../lib/site';
           <li class="panel">
             <p class="kicker">email</p>
             <a class="direct-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            <p class="direct-note">Goes to the whole team's inbox — no autoresponder maze.</p>
+            <p class="direct-note">Goes to the whole team's inbox. No autoresponder maze.</p>
           </li>
           <li class="panel">
             <p class="kicker">phone</p>
@@ -32,7 +32,7 @@ import { FORM_ENDPOINT, SITE } from '../lib/site';
           <li class="panel">
             <p class="kicker">existing clients</p>
             <p class="direct-link">Use your direct line</p>
-            <p class="direct-note">You have your team's direct numbers and the monitored emergency address — those page us 24/7.</p>
+            <p class="direct-note">You have your team's direct numbers and the monitored emergency address. Those page us 24/7.</p>
           </li>
         </ul>
       </div>
@@ -54,7 +54,7 @@ import { FORM_ENDPOINT, SITE } from '../lib/site';
             <label for="cf-email">Work email</label>
             <input id="cf-email" name="email" type="email" autocomplete="email" required />
             <p class="field-error" id="cf-email-error">
-              That doesn't look like an email address — check for a typo like “name@company” missing its “.com”.
+              That doesn't look like an email address. Check for a typo like “name@company” missing its “.com”.
             </p>
           </div>
 
@@ -68,20 +68,20 @@ import { FORM_ENDPOINT, SITE } from '../lib/site';
             <label for="cf-message">What's breaking (or what should work better)?</label>
             <textarea id="cf-message" name="message" rows="5" required></textarea>
             <p class="field-error" id="cf-message-error">
-              Give us at least a sentence — "everything is slow every morning" is plenty to start with.
+              Give us at least a sentence: "everything is slow every morning" is plenty to start with.
             </p>
           </div>
 
-          <button class="btn" type="submit" id="cf-submit">Send — a person replies in minutes</button>
+          <button class="btn" type="submit" id="cf-submit">Send: a person replies in minutes</button>
 
           <p class="form-status" id="cf-success" hidden>
-            <strong>Got it.</strong> Your message is in the team's queue — expect a reply from a
+            <strong>Got it.</strong> Your message is in the team's queue. Expect a reply from a
             real person within 30 minutes during business hours (7am–6pm Pacific). If it's
             urgent, call
             <a href={SITE.phoneHref}>{SITE.phone}</a>.
           </p>
           <p class="form-status form-status-error" id="cf-failure" hidden>
-            <strong>That didn't send</strong> — the form service didn't respond. Your text is
+            <strong>That didn't send.</strong> The form service didn't respond. Your text is
             still in the box; please email it to
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we'll take it from there.
           </p>
@@ -219,7 +219,7 @@ import { FORM_ENDPOINT, SITE } from '../lib/site';
         failure.hidden = false;
       } finally {
         submit.disabled = false;
-        submit.textContent = 'Send — a person replies in minutes';
+        submit.textContent = 'Send: a person replies in minutes';
       }
     });
   }

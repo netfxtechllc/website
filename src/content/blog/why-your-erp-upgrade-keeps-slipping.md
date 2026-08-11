@@ -13,7 +13,7 @@ individually reasonable.
 The reason is always the same. Nobody can tell you what will break. Without
 that answer, an upgrade is an open-ended risk to the one system that cannot go
 down, and no sensible owner signs up for that in Q4. So it slips, the version
-gap widens, and the eventual upgrade gets harder — which makes the next
+gap widens, and the eventual upgrade gets harder, which makes the next
 estimate longer, which makes the next postponement easier to justify.
 
 ## The postponement spiral
@@ -57,8 +57,8 @@ advance, on a copy of your system where nothing you break matters.
 We treat a core system upgrade the way you would treat moving a production
 line: you do not find out on the day.
 
-**Build a full copy first.** A complete duplicate of the live system — data,
-customizations, integrations — running somewhere isolated. Everything after
+**Build a full copy first.** A complete duplicate of the live system (data,
+customizations, integrations) running somewhere isolated. Everything after
 this happens on the copy.
 
 **Upgrade the copy and fix what breaks.** This is the bulk of the work, and it
@@ -81,7 +81,7 @@ is transcription rather than problem-solving.
 **Then cut over on a weekend, with the old system still standing.** Freeze
 Friday evening, upgrade Saturday, verify Sunday with the same people who
 rehearsed. Keep the back-out plan armed for a week afterward. It is usually not
-needed, and it is what makes the decision reversible — which is what makes it
+needed, and it is what makes the decision reversible, which is what makes it
 approvable in the first place.
 
 ## What this changes

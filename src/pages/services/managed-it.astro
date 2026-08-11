@@ -7,7 +7,7 @@ import CtaBand from '../../components/CtaBand.astro';
 const layers = [
   {
     name: 'servers & cloud',
-    desc: 'Your servers — on-site, in the cloud, or both — kept current, monitored, and backed up. Critical systems are built to recover themselves: when hardware fails, a standby takes over in seconds, automatically.',
+    desc: 'Your servers (on-site, in the cloud, or both) kept current, monitored, and backed up. Critical systems are built to recover themselves: when hardware fails, a standby takes over in seconds, automatically.',
   },
   {
     name: 'network & wi-fi',
@@ -19,16 +19,16 @@ const layers = [
   },
   {
     name: 'monitoring',
-    desc: 'Every server, network device, and critical application reports into one monitoring system that pages a NetFX engineer — not a dashboard nobody watches. Most problems get fixed before anyone at your office notices them.',
+    desc: 'Every server, network device, and critical application reports into one monitoring system that pages a NetFX engineer, not a dashboard nobody watches. Most problems get fixed before anyone at your office notices them.',
   },
   {
     name: 'vendors',
-    desc: 'Internet providers, phone systems, copiers, line-of-business software support lines: we manage them for you. One number to call — ours — and we deal with the rest.',
+    desc: 'Internet providers, phone systems, copiers, line-of-business software support lines: we manage them for you. One number to call: ours. We deal with the rest.',
   },
 ];
 
 const includes = [
-  '24/7 monitoring with an engineer on call — alerts page us, not you',
+  '24/7 monitoring with an engineer on call: alerts page us, not you',
   'Nightly backups, off-site copies, and scheduled restore tests with reports',
   'A written disaster-recovery plan with measured recovery times',
   'Updates and patches on a published schedule, outside your working hours',
@@ -38,7 +38,7 @@ const includes = [
 ---
 
 <BaseLayout
-  title="Managed IT & cloud — servers, networks, backups, monitoring | NetFX Tech"
+  title="Managed IT & cloud: servers, networks, backups, monitoring | NetFX Tech"
   description="Managed IT infrastructure from Irvine, CA: servers and cloud kept healthy, business-grade networks and wi-fi, restore-tested backups, 24/7 monitoring, and vendor management for Orange County organizations."
 >
   <PageIntro
@@ -71,8 +71,8 @@ const includes = [
         {includes.map((item) => <li>{item}</li>)}
       </ul>
       <p class="include-note">
-        The full included/billable split is published on <a href="/how-we-work/">How we work</a> —
-        no discovery call required to see it.
+        The full included/billable split is published on <a href="/how-we-work/">How we work</a>.
+        No discovery call required to see it.
       </p>
     </div>
   </section>
@@ -81,18 +81,18 @@ const includes = [
     <div class="container">
       <SectionHead code="2.2.c" label="proof" title="What this discipline looks like when hardware fails" />
       <p>
-        One of our clients lost a database server at 2:14 in the morning — real hardware failure,
+        One of our clients lost a database server at 2:14 in the morning: real hardware failure,
         not a drill. Because the system was built to recover itself, a standby took over in 4.2
         seconds. No orders lost, nobody's morning ruined, and the client read about it in our
         incident note over coffee. <a href="/case-studies/#cs-01">The full story is in our case
-        studies</a> — and that architecture is what "managed" means here.
+        studies</a>, and that architecture is what "managed" means here.
       </p>
     </div>
   </section>
 
   <CtaBand
     title="Ask us where your single point of failure is."
-    body="Every organization has one. In twenty minutes we'll find yours — usually it's a lone server or a backup nobody has ever restored — and tell you what fixing it takes."
+    body="Every organization has one. In twenty minutes we'll find yours (usually it's a lone server or a backup nobody has ever restored) and tell you what fixing it takes."
   />
 </BaseLayout>
 

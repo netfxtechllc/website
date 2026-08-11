@@ -42,7 +42,7 @@ Once a quarter we schedule a restore drill on a client system. It is a calendar
 event, not a surprise, and it runs roughly like this.
 
 1. **Pick a real failure.** Not "restore one file." We pretend the primary
-   server is gone — destroyed, encrypted, or seized — and rebuild from backup
+   server is gone (destroyed, encrypted, or seized) and rebuild from backup
    onto separate hardware.
 2. **Start a clock.** The number that matters is how long it takes to get staff
    working again, measured from the moment we start, not from the moment the
@@ -50,7 +50,7 @@ event, not a surprise, and it runs roughly like this.
 3. **Have the client verify, not us.** Our engineer can make a login screen
    appear. Only the office manager can tell you whether last Thursday's orders
    are in there. They log in and check real records.
-4. **Write down what broke.** Something always does — a certificate, a license
+4. **Write down what broke.** Something always does: a certificate, a license
    key tied to hardware, a print queue nobody documented. That list becomes work
    tickets.
 5. **File the report.** One page: what we restored, how long it took, what was
@@ -84,7 +84,7 @@ spending recovery money on the wrong systems.
 Less than people expect, and the cost is mostly time rather than hardware. A
 quarterly drill on a small practice or office runs a few hours of engineering,
 scheduled after close so nothing in production is touched. It is included in
-our managed engagements — not because we are generous, but because we are the
+our managed engagements, not because we are generous, but because we are the
 ones who get called at 2am, and we would rather find the broken license key on
 a Tuesday evening in advance.
 

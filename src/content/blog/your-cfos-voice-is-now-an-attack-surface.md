@@ -6,7 +6,7 @@ tags: [security, email fraud, controls, ai]
 ---
 
 Your accounts payable clerk gets a call at 4:40pm on a Friday. It's the CFO.
-The voice is right — the accent, the clipped delivery, the way he trails off at
+The voice is right: the accent, the clipped delivery, the way he trails off at
 the end of sentences. He's stuck between flights, a supplier payment was
 rejected, updated bank details are in the email he just sent, and it needs to
 go out before the cut-off.
@@ -17,7 +17,7 @@ from a webinar recording sitting on your company's YouTube channel.
 We're writing about this because it has moved from a conference-keynote
 curiosity to something we now see in client environments. If you approve
 payments, run a help desk, or have executives who speak publicly, this is a
-live operational risk — and unlike most security threats, the fix is mostly
+live operational risk, and unlike most security threats, the fix is mostly
 process rather than product.
 
 ## What voice cloning actually is
@@ -38,7 +38,7 @@ The mechanics matter less than the economics. Three things have changed.
   prices, with no technical skill required.
 - **Quality crossed the credibility threshold.** The output no longer sounds
   like a robot reading a script. It sounds like a person on a bad mobile
-  connection — which is exactly the pretext attackers use.
+  connection, which is exactly the pretext attackers use.
 
 The barrier to impersonating your leadership team is now measured in dollars
 and minutes.
@@ -49,12 +49,12 @@ and minutes.
 
 Business email compromise is already the most financially destructive threat
 aimed at organizations. The FBI's 2025 Internet Crime Report put BEC losses at
-just over $3 billion, and 86% of those losses moved by wire or ACH — fast, and
+just over $3 billion, and 86% of those losses moved by wire or ACH: fast, and
 usually gone before anyone notices.
 
 Voice cloning doesn't create a new category of fraud. It removes the last
 verification step your staff were relying on. The email looked slightly off, so
-they called to confirm — and now the call confirms it. In one documented 2019
+they called to confirm, and now the call confirms it. In one documented 2019
 case, the chief executive of a UK energy firm was talked into transferring
 hundreds of thousands of pounds to a fraudulent supplier account by a synthetic
 recording of his boss's voice. That was seven years ago, with far cruder
@@ -70,8 +70,8 @@ Voice is the newer layer on the same script.
 
 ### Help desk and identity verification
 
-This is the one most businesses underestimate. If your service desk — internal
-or outsourced — will reset a password, re-enroll an MFA token, or add a device
+This is the one most businesses underestimate. If your service desk, internal
+or outsourced, will reset a password, re-enroll an MFA token, or add a device
 based on a caller sounding like the right person plus a couple of knowledge
 questions, you have a voice-authenticated administrative backdoor. Attackers
 know it, and cloned audio makes the "sounding right" part trivial.
@@ -94,8 +94,8 @@ replicating a voice was hard.
 
 ### Reputational and market risk
 
-Fabricated audio of an executive — discussing layoffs, an acquisition, a
-quality problem — can circulate widely before anyone verifies it. For regulated
+Fabricated audio of an executive discussing layoffs, an acquisition, or a
+quality problem can circulate widely before anyone verifies it. For regulated
 firms, listed companies, or anyone mid-transaction, the window between
 publication and correction is where the damage happens.
 
@@ -111,7 +111,7 @@ deepfakes beforehand improved results only slightly. Training lifted accuracy
 by less than four percentage points on average. That study used comparatively
 old algorithms; more recent work suggests the newest commercial systems are
 harder still, and that people are increasingly likely to distrust genuine audio
-as well — accuracy on real samples fell from roughly 73% to 64%, while machine
+as well. Accuracy on real samples fell from roughly 73% to 64%, while machine
 detectors held above 94%.
 
 Read that as a design constraint. Roughly one in four synthetic calls gets
@@ -126,7 +126,7 @@ entirely.
 ## The controls we recommend
 
 None of this is exotic. Most of it is policy and process, which is why it tends
-to get deferred — and why it's cheap relative to a single successful wire
+to get deferred, and why it's cheap relative to a single successful wire
 fraud.
 
 **Make callback verification mandatory and directional.** Any request to move
@@ -156,8 +156,8 @@ accounts.
 for urgent verbal requests involving money or credentials. Low-tech, effective,
 and free.
 
-**Audit your public voice footprint.** Not to eliminate it — public-facing
-leaders need to be public-facing — but so you know your exposure. Earnings
+**Audit your public voice footprint.** Not to eliminate it, since public-facing
+leaders need to be public-facing, but so you know your exposure. Earnings
 calls, conference talks, podcasts, webinars, and promotional video are all
 viable training data. The right response is stronger process around the people
 most exposed, not silence.
@@ -185,7 +185,7 @@ identity. The most compelling use is medical: people facing conditions like ALS
 or throat cancer can bank their voice and keep speaking in it.
 
 If your marketing, training, or customer experience teams are already
-experimenting — and in most organizations, someone is — get ahead of it with a
+experimenting, and in most organizations someone is, get ahead of it with a
 short policy:
 
 - Written, revocable consent from anyone whose voice is cloned, including
@@ -216,7 +216,7 @@ If you take three things from this:
 2. **Fix help desk identity proofing**, because it's the highest-leverage and
    most commonly overlooked gap.
 3. **Tell your people, in writing and from the top, that verifying is always
-   acceptable** — including when the voice on the phone belongs to the CEO.
+   acceptable**, including when the voice on the phone belongs to the CEO.
 
 The technology that makes this attack cheap isn't going to get more expensive.
 But the attack only works against organizations where a familiar voice is

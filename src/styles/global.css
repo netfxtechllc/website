@@ -1,12 +1,12 @@
 /* ==========================================================================
-   NetFX Tech — global stylesheet
+   NetFX Tech: global stylesheet
    Token system, base typography, shared components. See DESIGN.md.
    ========================================================================== */
 
 /* --- Tokens ------------------------------------------------------------- */
 
 :root {
-  /* Color — derived from the NetFX logo: charcoal "Net" (#505050–#606060)
+  /* Color: derived from the NetFX logo: charcoal "Net" (#505050–#606060)
      and azure "FX" (#106090–#2090c0). */
   --ink: #20262b;
   --steel: #14344c;

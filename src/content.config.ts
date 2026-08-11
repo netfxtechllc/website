@@ -13,7 +13,7 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     author: z.string().default('NetFX Tech'),
-    // Lowercase, shown as mono labels. Not linked — no tag archive pages.
+    // Lowercase, shown as mono labels. Not linked; no tag archive pages.
     tags: z.array(z.string()).default([]),
     // Drafts render in `npm run dev` and are excluded from production builds.
     draft: z.boolean().default(false),

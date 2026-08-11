@@ -1,4 +1,4 @@
-// Hand-rolled RSS 2.0 feed — no extra dependency for ~30 lines of XML.
+// Hand-rolled RSS 2.0 feed: no extra dependency for ~30 lines of XML.
 import type { APIRoute } from 'astro';
 import { SITE } from '../../lib/site';
 import { BLOG, getPublishedPosts, postUrl } from '../../lib/blog';
@@ -31,7 +31,7 @@ ${post.data.tags.map((tag) => `      <category>${escape(tag)}</category>`).join(
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escape(`${SITE.name} — field notes`)}</title>
+    <title>${escape(`${SITE.name}: field notes`)}</title>
     <link>${new URL(BLOG.base, site).href}</link>
     <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />
     <description>${escape(BLOG.description)}</description>

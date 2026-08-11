@@ -10,7 +10,7 @@ const onboarding = [
   {
     t: 'week 1',
     name: 'Audit & document',
-    desc: 'We inventory everything: every computer, server, account, backup, and the mystery box in the closet nobody will unplug. You get the document whether or not you proceed — it is yours.',
+    desc: 'We inventory everything: every computer, server, account, backup, and the mystery box in the closet nobody will unplug. You get the document whether or not you proceed. It is yours.',
   },
   {
     t: 'week 2',
@@ -25,7 +25,7 @@ const onboarding = [
 ];
 
 const included = [
-  ['Unlimited help desk for covered users', 'Included', 'Calls, email, portal — and on-site visits when hands are needed'],
+  ['Unlimited help desk for covered users', 'Included', 'Calls, email, portal, plus on-site visits when hands are needed'],
   ['Monitoring & on-call response', 'Included', '24/7 alerting; a NetFX engineer responds, not an answering service'],
   ['Updates & maintenance windows', 'Included', 'Published schedule, done outside your working hours'],
   ['Backups & scheduled restore tests', 'Included', 'Restore-test reports filed where you can read them'],
@@ -34,7 +34,7 @@ const included = [
   ['New-hire setup & departures', 'Included', 'Day-one ready; same-day access shutoff when someone leaves'],
   ['Quarterly review & roadmap', 'Included', 'In writing, in plain language, with costs attached'],
   ['New projects (migrations, system rollouts, new automations)', 'Quoted', 'Fixed scope and price agreed before work starts'],
-  ['Hardware & software licenses', 'At cost', 'Passed through with the invoice visible — no markup games'],
+  ['Hardware & software licenses', 'At cost', 'Passed through with the invoice visible, no markup games'],
 ];
 
 const faq = [
@@ -48,29 +48,29 @@ const faq = [
   },
   {
     q: 'What are your actual response times?',
-    a: `${SITE.responseCommitment} If a system your business depends on goes down, an engineer is actively working the problem within 15 minutes, around the clock — and the critical systems we build usually recover themselves before anyone has to call.`,
+    a: `${SITE.responseCommitment} If a system your business depends on goes down, an engineer is actively working the problem within 15 minutes, around the clock, and the critical systems we build usually recover themselves before anyone has to call.`,
   },
   {
     q: 'What happens at 2am when something breaks?',
-    a: 'Our monitoring pages the on-call engineer — one of us, not a call center. For the critical systems we manage, recovery has usually already happened automatically; the engineer verifies, finds the root cause, and you read about it in the morning instead of living it overnight.',
+    a: 'Our monitoring pages the on-call engineer, one of us, not a call center. For the critical systems we manage, recovery has usually already happened automatically; the engineer verifies, finds the root cause, and you read about it in the morning instead of living it overnight.',
   },
   {
     q: 'Do you outsource or subcontract the work?',
-    a: 'No. NetFX is seven people in Irvine — three help desk specialists, two systems administrators, and two software engineers — and they are the only people with access to your systems. When we grow, it is by hiring, not by routing your calls offshore.',
+    a: 'No. NetFX is seven people in Irvine (three help desk specialists, two systems administrators, and two software engineers), and they are the only people with access to your systems. When we grow, it is by hiring, not by routing your calls offshore.',
   },
   {
     q: 'What happens if we decide to leave?',
-    a: 'You keep everything: documentation, passwords, account ownership, and exportable backups. We hand over to your new provider on a call, and access is transferred — not held hostage. A provider that makes leaving painful is telling you how it plans to keep you.',
+    a: 'You keep everything: documentation, passwords, account ownership, and exportable backups. We hand over to your new provider on a call, and access is transferred, not held hostage. A provider that makes leaving painful is telling you how it plans to keep you.',
   },
   {
     q: 'How does pricing work?',
-    a: 'A flat monthly fee scoped to your organization — how many people, locations, and systems we cover — agreed in writing. It changes when the scope changes, in either direction. When we automate away recurring work, the scope document is updated; that is the deal.',
+    a: 'A flat monthly fee scoped to your organization (how many people, locations, and systems we cover), agreed in writing. It changes when the scope changes, in either direction. When we automate away recurring work, the scope document is updated; that is the deal.',
   },
 ];
 ---
 
 <BaseLayout
-  title="How we work — engagement model, onboarding, response times | NetFX Tech"
+  title="How we work: engagement model, onboarding, response times | NetFX Tech"
   description="NetFX Tech's engagement model, published: two-week onboarding, flat monthly fee, what's included vs. quoted, real response-time commitments, and answers to the questions MSP buyers actually ask."
 >
   <PageIntro
@@ -102,7 +102,7 @@ const faq = [
       <SectionHead code="3.b" label="scope" title="What the monthly fee covers" />
       <div class="table-wrap">
         <table class="data-table">
-          <caption>engagement scope — this table goes into the contract verbatim</caption>
+          <caption>engagement scope: this table goes into the contract verbatim</caption>
           <thead>
             <tr>
               <th scope="col">Item</th>

@@ -176,7 +176,7 @@ only four things itself:
 ## Writing a blog post
 
 Posts ("field notes") live in [src/content/blog/](src/content/blog/) as Markdown
-files. The filename is the URL slug — `restore-drill.md` publishes at
+files. The filename is the URL slug: `restore-drill.md` publishes at
 `/blog/restore-drill/`. Add a file, and the index, RSS feed, sitemap, and
 previous/next links pick it up on the next build. No other file needs editing.
 
@@ -198,7 +198,7 @@ appears once a post has three or more of them.
 
 The frontmatter is schema-checked in [src/content.config.ts](src/content.config.ts),
 so a typo or a missing field fails the build with a readable error rather than
-publishing a broken page. Tags are displayed only — there are no tag archive
+publishing a broken page. Tags are displayed only; there are no tag archive
 pages.
 
 ## Structure

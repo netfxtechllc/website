@@ -1,6 +1,6 @@
 ---
 title: Nine questions to ask an IT provider before you sign
-description: The questions that separate a provider who runs your systems from one who bills you for tickets. Ask them of us too — we published our answers.
+description: The questions that separate a provider who runs your systems from one who bills you for tickets. Ask them of us too; we published our answers.
 pubDate: 2026-06-16
 tags: [choosing an msp, contracts, buying it]
 ---
@@ -60,7 +60,7 @@ who does not will change the subject to their backup software's brand name.
 This is a small question that reveals process. Same-day departures are the most
 common real security event at a small business. Ask what their procedure is,
 how fast it runs, who can trigger it, and whether it covers email, file access,
-phone system, VPN, and the applications you actually use — including the ones
+phone system, VPN, and the applications you actually use, including the ones
 they did not set up.
 
 ## 7. What do you do about the things that keep breaking?
@@ -92,5 +92,5 @@ separately, the [response numbers](/services/helpdesk-support/) are the ones we
 hold ourselves to, and the [security page](/services/security-compliance/)
 includes a section on what we will not sell you.
 
-If you are evaluating providers right now — including providers who are not us
-— take this list into the meeting. Good ones will enjoy it.
+If you are evaluating providers right now, including providers who are not us,
+take this list into the meeting. Good ones will enjoy it.

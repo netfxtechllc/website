@@ -4,7 +4,7 @@ import { SITE } from '../lib/site';
 ---
 
 <BaseLayout
-  title="404 — page not found | NetFX Tech"
+  title="404: page not found | NetFX Tech"
   description="The page you requested doesn't exist. Incident logged, resolution suggested."
 >
   <section class="section">
@@ -12,11 +12,11 @@ import { SITE } from '../lib/site';
       <div class="panel band-dark notfound">
         <p class="console-text nf-log">
           <span class="t">{new Date().toISOString().slice(0, 10)}</span>
-          <span class="svc">nginx</span> GET — <strong>404 Not Found</strong>
+          <span class="svc">nginx</span> GET <strong>404 Not Found</strong>
         </p>
         <h1>This page doesn't exist. We monitor for that sort of thing.</h1>
         <p class="nf-body">
-          Either the link was wrong, or we moved something and missed a redirect — if it's the
+          Either the link was wrong, or we moved something and missed a redirect. If it's the
           second one, <a href={`mailto:${SITE.email}`}>tell us</a> and we'll fix it the way we fix
           everything: with a post-mortem and a redirect rule.
         </p>
