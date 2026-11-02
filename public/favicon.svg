@@ -1,4 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="2" fill="#14344c"/>
-  <path d="M8 24V8l4 0 8 11V8h4v16h-4L12 13v11z" fill="#58b9e6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<defs>
+  <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c4a6e"/><stop offset="1" stop-color="#0f2b42"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#458bbc"/><stop offset="1" stop-color="#2e6a9e"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="14" fill="#0f2b42"/>
+<path d="M12 52 V12 H24 L40 34 V12 H52 V52 H40 L24 30 V52 Z" fill="#ffffff"/>
+<path d="M40 12 H52 V52 H40 Z" fill="url(#sky)"/>
+<circle cx="40" cy="30" r="5" fill="#22e3a3"/>
 </svg>

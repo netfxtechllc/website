@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
 
   <div class="container footer-body">
     <div class="footer-col footer-id">
-      <p class="footer-brand">NETFX<span> TECH</span></p>
+      <p class="footer-brand"><img src="/logo-dark.svg" alt="NetFX Tech" width="240" height="48" /></p>
       <p>
         Managed IT, help desk, and business systems for schools, medical practices, property
         managers, and distributors across Orange County and Southern California.
@@ -78,16 +78,13 @@ const year = new Date().getFullYear();
   }
 
   .footer-brand {
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: #fff;
     margin-block-end: var(--s-3);
   }
 
-  .footer-brand span {
-    color: var(--soft-on-dark);
-    font-weight: 500;
+  .footer-brand img {
+    display: block;
+    height: 40px;
+    width: auto;
   }
 
   .footer-id p:last-child {
